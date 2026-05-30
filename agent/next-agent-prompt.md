@@ -21,7 +21,11 @@ Current user preference:
 - The project should be versioned in GitHub.
 - Work should be easy for another agent to continue.
 - Decisions and progress should be recorded in Markdown.
-- At the current stage, do not begin detailed hardware or software design unless the user asks.
+- The project should aim for bonus items as much as practical.
+- Proteus simulation must be genuinely runnable, but the user will personally build and run the Proteus circuit.
+- The assistant should guide specific Proteus wiring/debugging steps rather than only produce a finished file.
+- The final deliverable should be a complete, format-compliant course design report.
+- The user will add cover-page personal information at the end.
 
 When continuing:
 
@@ -29,9 +33,8 @@ When continuing:
 - Update `TODO.md` when items are completed.
 - Add design decisions to `DECISIONS.md`.
 - Keep original files untouched.
-- Ask the user before choosing between basic implementation and bonus implementation.
+- Keep design choices compatible with bonus-friendly timer/PWM and possible interrupt implementation unless the user later changes direction.
 
 Likely next task:
 
-Ask the user whether they want to proceed with requirement confirmation, overall design outline, or GitHub push/commit setup.
-
+Start the overall design outline in `docs/design-outline.md`, keeping the scheme compatible with timer-based PWM and possible interrupt bonus implementation. Do not jump straight into final circuit wiring unless the user explicitly asks.

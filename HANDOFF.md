@@ -13,7 +13,11 @@ The user wants:
 - A GitHub-based iterative workflow.
 - Clear project files that preserve context.
 - A Markdown document that future agents can read before continuing.
-- No concrete design yet at this stage.
+- A bonus-friendly implementation where practical.
+- A Proteus simulation path that the user can personally build and run.
+- Step-by-step assistant guidance for Proteus wiring and debugging.
+- A complete, format-compliant final course design report.
+- Cover-page personal information to be filled in by the user at the end.
 
 ## Course Topic
 
@@ -41,6 +45,7 @@ Completed:
 - Report format requirements summarized.
 - GitHub-friendly folder structure created.
 - Handoff documents created.
+- User confirmed bonus-friendly direction, runnable Proteus requirement, and complete final report requirement.
 
 Not completed:
 
@@ -67,12 +72,9 @@ Not completed:
 2. Read `PROJECT_STATUS.md`.
 3. Read `DECISIONS.md`.
 4. Read `TODO.md`.
-5. Ask the user whether to pursue:
-   - Basic completion only
-   - Bonus timer/PWM implementation
-   - Bonus interrupt implementation
-   - Full Proteus simulation
-6. Only after confirmation, begin `docs/design-outline.md`.
+5. Begin `docs/design-outline.md` with a high-level scheme.
+6. Keep the design suitable for timer-based PWM and possible interrupt bonus.
+7. Explain future Proteus steps in a way the user can perform manually.
 
 ## Recommended Commit Strategy
 
@@ -90,4 +92,3 @@ report: draft hardware design section
 ## Agent Continuation Prompt
 
 Use `agent/next-agent-prompt.md` as a ready-to-copy prompt for another agent.
-

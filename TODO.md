@@ -6,25 +6,28 @@
 - [x] Archive original assignment files.
 - [x] Extract course requirements.
 - [x] Create handoff files for other agents.
-- [ ] Initialize Git repository locally.
-- [ ] Add remote repository.
-- [ ] Commit initial project structure.
-- [ ] Push to GitHub.
+- [x] Initialize Git repository locally.
+- [x] Add remote repository.
+- [x] Commit initial project structure.
+- [x] Push to GitHub.
 
 ## Stage 1: Requirement Confirmation
 
-- [ ] Confirm whether to pursue bonus items.
-- [ ] Confirm whether Proteus simulation is mandatory.
-- [ ] Confirm whether the assembly program must be executable.
-- [ ] Confirm personal information for the report cover.
+- [x] Confirm whether to pursue bonus items.
+- [x] Confirm whether Proteus simulation is mandatory.
+- [x] Confirm whether the assembly program must be executable.
+- [x] Confirm personal information for the report cover.
 - [ ] Confirm expected report length.
+- [x] Confirm final report is required.
+- [x] Confirm user will personally operate Proteus while assistant provides guidance.
 
 ## Stage 2: Overall Design Outline
 
 - [ ] Draft system-level design idea.
 - [ ] Draft system block diagram.
 - [ ] Define input, processing, display, status indication, and fan control modules.
-- [ ] Decide whether to use timer interrupt/PWM bonus implementation.
+- [x] Decide whether to use timer/PWM bonus implementation.
+- [ ] Decide the exact interrupt strategy for bonus implementation.
 
 ## Stage 3: Hardware Design
 
@@ -56,4 +59,3 @@
 - [ ] Insert diagrams, tables, captions, and appendices.
 - [ ] Check formatting requirements.
 - [ ] Prepare final submission package.
-

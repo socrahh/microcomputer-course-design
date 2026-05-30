@@ -8,4 +8,4 @@
 - Created repository-oriented folder structure.
 - Moved original `.doc` files and extracted `.txt` files into `original/`.
 - Created initial Markdown knowledge base and handoff documents.
-
+- Confirmed project route: aim for bonus items, guide the user through runnable Proteus simulation, and produce a complete formatted report.

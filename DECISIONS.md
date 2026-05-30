@@ -34,3 +34,34 @@ Reason: Markdown is easy for GitHub, humans, and agents to read and diff.
 
 Status: Accepted.
 
+## D005: Aim For Bonus-Friendly Implementation
+
+Decision: Prefer a design route that can pursue extra credit where practical, especially timer-based PWM and interrupt-related control/output.
+
+Reason: The user wants to gain as many points as possible while keeping the project feasible for course design completion.
+
+Status: Accepted.
+
+## D006: Proteus Simulation Must Be Runnable By The User
+
+Decision: The project should guide the user to build and run the Proteus simulation themselves. The assistant does not need to provide the final Proteus project file, but must give clear, actionable connection and debugging steps.
+
+Reason: The user must personally complete the Proteus circuit connection and simulation, and wants guided instruction rather than only a finished simulation file.
+
+Status: Accepted.
+
+## D007: Final Deliverable Includes A Complete Formatted Report
+
+Decision: The final project should include a complete, format-compliant course design report.
+
+Reason: The user must submit a full, well-formatted experiment/course design report.
+
+Status: Accepted.
+
+## D008: Cover Personal Information Will Be Added By The User
+
+Decision: The assistant should leave cover-page personal fields ready to fill, but the user will add their own personal information after the report is completed.
+
+Reason: The user confirmed the information is determined but prefers to add it themselves.
+
+Status: Accepted.
