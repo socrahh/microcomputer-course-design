@@ -1,0 +1,20 @@
+# System files
+Thumbs.db
+Desktop.ini
+
+# Office temporary files
+~$*
+
+# Build/render outputs
+*.tmp
+*.bak
+
+# Proteus generated backups/logs
+*.pdsbak
+*.log
+
+# Local helper repositories
+skills_repo/
+
+# Temporary extraction notes
+docx_reading_summary.md
