@@ -55,7 +55,17 @@
 - [ ] Add comments and operation notes.
 - [ ] Write runnable assembly source.
 - [ ] Confirm final assembler/toolchain.
+- [x] Document toolchain constraints and options.
 - [ ] Confirm final interrupt method in Proteus.
+
+## Stage 6: Proteus Milestones
+
+- [x] Document Stage 1 `8255` output test.
+- [ ] User completes Stage 1 `8255` output test in Proteus.
+- [ ] Document Stage 2 seven-segment display test.
+- [ ] User completes Stage 2 seven-segment display test in Proteus.
+- [ ] Document Stage 3 ADC input test.
+- [ ] User completes Stage 3 ADC input test in Proteus.
 
 ## Stage 5: Report
 

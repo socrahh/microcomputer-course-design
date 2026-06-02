@@ -35,6 +35,8 @@ Confirmed direction:
 - Added `docs/component-list.md` as a preliminary component list.
 - Added `docs/proteus-checklist.md` as the user-facing staged Proteus build checklist.
 - Added `docs/system-block-diagram.md` with Mermaid source for report-ready system block diagrams.
+- Added `docs/proteus-stage1-8255-test.md` for the first Proteus build milestone.
+- Added `docs/toolchain-notes.md` to record assembly/Proteus loading constraints.
 
 ## Not Started
 

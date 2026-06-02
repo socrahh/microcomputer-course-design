@@ -20,3 +20,4 @@
 - Drafted `docs/software-notes.md` with preliminary program architecture and algorithm plans.
 - Added preliminary component list and Proteus build checklist.
 - Added Mermaid source for system block diagrams.
+- Added Stage 1 Proteus `8255` output test instructions and toolchain notes.
