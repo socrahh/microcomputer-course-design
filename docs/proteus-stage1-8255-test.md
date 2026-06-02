@@ -1,130 +1,122 @@
-# Proteus Stage 1: 8255 Output Test
+# Proteus 第一阶段：8255 输出测试
 
-## Goal
+## 目标
 
-Prove the basic I/O path:
+先证明最基础的 I/O 通路能工作：
 
 ```text
-8086 -> address decoding -> 8255 -> LED / logic probe
+8086 -> 地址译码 -> 8255 -> LED/逻辑探针
 ```
 
-Do not connect ADC, seven-segment display, fan, or 8253 yet.
+这一阶段不要连接 ADC、数码管、风扇和 `8253`。
 
-## Why This Stage Matters
+## 为什么先做这一步
 
-If this stage fails, later modules will also fail. This test confirms:
+如果这一关没跑通，后面所有模块都会跟着出问题。
 
-- CPU program is running.
-- I/O address decoding works.
-- `8255` chip select works.
-- `RD`/`WR` control signals are usable.
-- `8255` can output data.
+这一关可以验证：
 
-## Components To Place
+- `8086` 程序是否真的在运行。
+- I/O 地址译码是否正确。
+- `8255` 片选是否有效。
+- `RD/WR` 控制信号是否正常。
+- `8255` 是否能输出数据。
 
-Minimum components:
+## 需要放置的器件
+
+最小器件：
 
 - `8086`
-- Clock/reset circuit or Proteus-compatible 8086 clock source
-- ROM/RAM or program loading method required by your 8086 setup
-- `74LS373` address latch, if using a standard demultiplexed bus
-- `74LS138` address decoder
+- 时钟/复位电路，或 Proteus 中可用的时钟源
+- 程序存储器/加载方式
+- `74LS373`
+- `74LS138`
 - `8255`
-- LEDs or logic probes
-- Resistors for LEDs
+- LED 或逻辑探针
+- LED 限流电阻
 
-Optional debugging instruments:
+调试仪器：
 
-- Logic analyzer
-- Oscilloscope
-- DC logic probes
+- Logic Probe
+- Logic Analyzer
+- Oscilloscope，后续观察 PWM 时再用
 
-## 8255 Address Plan For This Test
-
-Use:
+## 本阶段使用的 8255 地址
 
 ```text
-8255 Port A   = 300H
-8255 Port B   = 302H
-8255 Port C   = 304H
-8255 Control  = 306H
+8255 Port A  = 300H
+8255 Port B  = 302H
+8255 Port C  = 304H
+8255 控制口  = 306H
 ```
 
-For the first test, use Port B or Port C as LED output.
+第一阶段建议用 `Port B` 接 LED。
 
-## 8255 Bus Connections
+## 8255 基本连接思路
 
-Basic connection idea:
-
-| 8255 Pin Group | Connect To |
+| 8255 引脚 | 连接对象 |
 |---|---|
-| `D0-D7` | low 8-bit data bus |
-| `A0` | system address `A1` |
-| `A1` | system address `A2` |
-| `RD` | I/O read control |
-| `WR` | I/O write control |
-| `CS` | decoded chip-select for `300H-306H` |
-| `RESET` | system reset |
-| `PB0-PB7` | LEDs or logic probes |
+| `D0-D7` | 低 8 位数据总线 |
+| `A0` | 系统地址 `A1` |
+| `A1` | 系统地址 `A2` |
+| `RD` | I/O 读控制 |
+| `WR` | I/O 写控制 |
+| `CS` | `300H-306H` 地址译码片选 |
+| `RESET` | 系统复位 |
+| `PB0-PB7` | LED 或逻辑探针 |
 
-Because the 8255 is an 8-bit peripheral on the 8086 bus, its register-select pins use `A1` and `A2`, producing even addresses.
+由于 `8255` 是 8 位外设，而 `8086` 使用 16 位总线，所以这里使用偶地址，`8255 A0/A1` 接系统 `A1/A2`。
 
-## First Test Program Behavior
+## 测试程序应做什么
 
-The program only needs to do this:
+程序逻辑非常简单：
 
 ```text
-1. Initialize 8255 with control word 90H.
-2. Output 55H to Port B.
-3. Delay.
-4. Output AAH to Port B.
-5. Delay.
-6. Repeat.
+1. 向 8255 控制口写入 90H，初始化工作方式。
+2. 向 Port B 输出 55H。
+3. 延时。
+4. 向 Port B 输出 AAH。
+5. 延时。
+6. 循环。
 ```
 
-Expected LED pattern:
+LED 应该显示交替花样：
 
 ```text
 55H = 01010101B
 AAH = 10101010B
 ```
 
-If the LEDs alternate, the basic output path works.
+如果能交替变化，说明 `8086 -> 8255 -> 输出` 这条链路基本通了。
 
-## Debug Checklist
+## 如果不亮，按这个顺序查
 
-If LEDs do not change:
+1. CPU 程序有没有真正运行。
+2. `8086` 时钟和复位是否正常。
+3. 是否向 `306H` 写入了 `90H`。
+4. 写 `300H-306H` 时，`8255 CS` 是否有效。
+5. 输出指令执行时，`WR` 是否有脉冲。
+6. 数据总线 `D0-D7` 是否有变化。
+7. LED 极性和限流电阻是否正确。
+8. 先用逻辑探针替代 LED 排查。
 
-1. Confirm the CPU program is actually running.
-2. Confirm the 8086 clock and reset are correct.
-3. Confirm the `8255` control word is written to `306H`.
-4. Confirm `8255 CS` becomes active when writing to `300H-306H`.
-5. Confirm `WR` pulses during output instructions.
-6. Confirm `D0-D7` have changing data.
-7. Confirm LEDs are wired with correct polarity and resistors.
-8. Temporarily use logic probes instead of LEDs.
+## 需要保存的证据
 
-## Evidence To Save
-
-Save one screenshot showing:
+保存一张截图，包含：
 
 - `8255`
-- LEDs or probes on Port B
-- The alternating pattern or a known fixed pattern
+- `Port B` 上的 LED 或逻辑探针
+- 能看出固定输出或交替输出的状态
 
-This screenshot can later support the report's hardware debugging section.
+后面报告“硬件调试”或“实验结果”部分可以用。
 
-## When To Move On
+## 什么时候进入下一阶段
 
-Move to Stage 2 only when:
+满足以下条件再继续：
 
-- Port B can output a fixed pattern.
-- Port B can alternate between two patterns.
-- The address/control wiring is stable.
+- `Port B` 能输出固定数据。
+- `Port B` 能在 `55H/AAH` 之间交替。
+- 地址译码和控制信号稳定。
 
-Next stage:
-
-```text
-Proteus Stage 2: seven-segment display test
-```
+下一阶段：数码管显示固定数字。
 

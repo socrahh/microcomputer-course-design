@@ -1,94 +1,79 @@
-# Handoff For Future Agents
+# 后续 Agent 交接说明
 
-## Read This First
+## 先读这里
 
-This repository is for a Chinese undergraduate course design project in **Microcomputer Principles and Applications**.
+这是一个中文本科课程设计项目，课程为 **微机原理与应用**。
 
-The user wants the project to be maintainable in GitHub and easy for another agent to continue. At this point, the task is project organization and knowledge preservation only. Do **not** jump directly into concrete circuit design unless the user asks for the next design stage.
+用户希望项目能放在 GitHub 中迭代，并且能让其他 agent 继续接手。因此所有关键进度、决策、待办和方案都应写入 Markdown。
 
-## User Intent
+从现在开始，项目 Markdown 默认使用中文。
 
-The user wants:
+## 用户当前意图
 
-- A GitHub-based iterative workflow.
-- Clear project files that preserve context.
-- A Markdown document that future agents can read before continuing.
-- A bonus-friendly implementation where practical.
-- A Proteus simulation path that the user can personally build and run.
-- Step-by-step assistant guidance for Proteus wiring and debugging.
-- A complete, format-compliant final course design report.
-- Cover-page personal information to be filled in by the user at the end.
+- 尽量争取加分。
+- Proteus 仿真必须真实可运行。
+- 用户自己在 Proteus 中连线和运行。
+- 助手负责一步步指导怎么连、怎么查错、怎么写报告。
+- 最终需要完整、格式工整的课程设计报告。
+- 封面个人信息最后由用户自行填写。
+- 暂时不需要每一步都上传 GitHub，可以先本地提交。
 
-## Course Topic
+## 课程题目
 
-**Intelligent Temperature Monitoring and Fan Speed Control System Design**
+**智能温度监测与风扇调速系统设计**
 
-The system should use a potentiometer as a simulated temperature sensor, convert analog voltage through ADC0809/ADC0808, process data with an 8086 CPU, display temperature with two seven-segment digits, show status using three LEDs, and control fan speed with several duty-cycle levels.
+系统使用滑动变阻器模拟温度输入，经 `ADC0809/ADC0808` 转换后，由 `8086` 处理数据，通过 `8255` 控制数码管、LED 和风扇 PWM，并尽量使用 `8253` 和中断实现加分。
 
-## Source Files
+## 重要文件
 
-Original files are archived in `original/`:
+建议阅读顺序：
 
-- `202605_微机原理_课程设计计划书.doc`
-- `202605_微机原理_课程设计计划书.txt`
-- `课程设计报告模板.doc`
-- `课程设计报告模板.txt`
+1. `PROJECT_STATUS.md`
+2. `TODO.md`
+3. `REQUIREMENTS.md`
+4. `DECISIONS.md`
+5. `docs/design-outline.md`
+6. `docs/hardware-notes.md`
+7. `docs/software-notes.md`
+8. `docs/proteus-stage1-8255-test.md`
 
-Use the `.txt` files for quick reading and the `.doc` files as authoritative original documents.
+## 当前完成情况
 
-## Current Project State
+已完成：
 
-Completed:
+- 原始文件读取和归档。
+- 需求整理。
+- 项目目录结构。
+- 总体设计思路。
+- 硬件规划。
+- 软件规划。
+- 元器件清单草稿。
+- Proteus 检查表。
+- 第一阶段 `8255` 输出测试说明。
 
-- Original documents read.
-- Requirements extracted.
-- Report format requirements summarized.
-- GitHub-friendly folder structure created.
-- Handoff documents created.
-- User confirmed bonus-friendly direction, runnable Proteus requirement, and complete final report requirement.
+未完成：
 
-Not completed:
+- 用户实际搭建 Proteus 第一阶段电路。
+- 可运行汇编程序。
+- 最终电路图。
+- 仿真截图。
+- 最终报告。
 
-- No system design yet.
-- No circuit diagram yet.
-- No 8255/8253/ADC port plan yet.
-- No assembly program yet.
-- No report draft yet.
-- No Proteus simulation yet.
+## 必须遵守
 
-## Must Respect
+- 不要覆盖 `original/` 中的原始文件。
+- 做出设计选择时更新 `DECISIONS.md`。
+- 阶段完成时更新 `PROJECT_STATUS.md` 和 `TODO.md`。
+- 给用户看的文档优先使用中文。
+- 不要直接跳到完整电路，继续按阶段推进。
 
-- Do not overwrite original documents.
-- Keep future work traceable in Markdown.
-- Update `PROJECT_STATUS.md` after meaningful progress.
-- Update `DECISIONS.md` when making design choices.
-- Update `TODO.md` as stages are completed.
-- Prefer small, meaningful Git commits.
-- If unsure, add the uncertainty to `REQUIREMENTS.md` or `TODO.md` rather than silently guessing.
+## 下一步建议
 
-## Suggested Next Agent Workflow
-
-1. Read `REQUIREMENTS.md`.
-2. Read `PROJECT_STATUS.md`.
-3. Read `DECISIONS.md`.
-4. Read `TODO.md`.
-5. Begin `docs/design-outline.md` with a high-level scheme.
-6. Keep the design suitable for timer-based PWM and possible interrupt bonus.
-7. Explain future Proteus steps in a way the user can perform manually.
-
-## Recommended Commit Strategy
-
-Use commits like:
+下一步应帮助用户完成 Proteus 第一阶段：
 
 ```text
-docs: initialize project knowledge base
-docs: extract course requirements
-design: draft overall system outline
-hardware: add 8255 and ADC interface plan
-software: add initial assembly program structure
-report: draft hardware design section
+8086 -> 地址译码 -> 8255 -> LED/逻辑探针
 ```
 
-## Agent Continuation Prompt
+目标是让 `8255 Port B` 输出 `55H/AAH` 交替变化。
 
-Use `agent/next-agent-prompt.md` as a ready-to-copy prompt for another agent.

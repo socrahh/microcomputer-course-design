@@ -1,8 +1,13 @@
-# References
+# 参考文献
 
-Initial reference from the course assignment:
+当前任务书给出的参考文献：
 
 1. 朱定华. 微机原理、汇编与接口技术. 清华大学出版社.
 
-More references may be added later, such as datasheets or textbooks for `8086`, `8255`, `8253`, and `ADC0809`.
+后续可补充：
+
+- `8086` 相关资料。
+- `8255` 数据手册。
+- `8253` 数据手册。
+- `ADC0809/ADC0808` 数据手册。
 

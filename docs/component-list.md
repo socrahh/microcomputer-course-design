@@ -1,54 +1,47 @@
-# Component List
+# 元器件清单草稿
 
-This is the preliminary component list for the course design. Update it after the actual Proteus schematic is built.
+最终元器件清单应以实际 Proteus 电路为准。本文件先给出建议版本。
 
-## Core Microcomputer System
+## 微机系统部分
 
-| No. | Component | Quantity | Purpose |
+| 序号 | 器件 | 数量 | 作用 |
 |---:|---|---:|---|
 | 1 | `8086` | 1 | CPU |
-| 2 | `8284` | 1 | Clock/reset generator for 8086, if needed |
-| 3 | `74LS373` | 2-3 | Address latch for multiplexed bus |
-| 4 | `74LS245` | 1-2 | Data bus transceiver, if needed |
-| 5 | ROM/EPROM | 1 | Program memory |
-| 6 | RAM | 1 | Data memory |
-| 7 | `74LS138` | 1-2 | Address decoding |
+| 2 | `8284` | 1 | 时钟/复位发生器，视 Proteus 模型需要 |
+| 3 | `74LS373` | 2-3 | 地址锁存 |
+| 4 | `74LS245` | 1-2 | 数据总线收发，视电路需要 |
+| 5 | ROM/EPROM | 1 | 程序存储器 |
+| 6 | RAM | 1 | 数据存储器 |
+| 7 | `74LS138` | 1-2 | 地址译码 |
 
-## Interface And Timing
+## 接口与定时部分
 
-| No. | Component | Quantity | Purpose |
+| 序号 | 器件 | 数量 | 作用 |
 |---:|---|---:|---|
-| 8 | `8255` | 1 | Parallel I/O for ADC, display, LEDs, fan |
-| 9 | `8253` | 1 | Timer, PWM time base, optional ADC clock |
-| 10 | `ADC0809` or `ADC0808` | 1 | Analog-to-digital conversion |
+| 8 | `8255` | 1 | 并行 I/O 接口 |
+| 9 | `8253` | 1 | 定时/PWM 时基 |
+| 10 | `ADC0809` 或 `ADC0808` | 1 | 模数转换 |
 
-## Input And Output Devices
+## 输入输出部分
 
-| No. | Component | Quantity | Purpose |
+| 序号 | 器件 | 数量 | 作用 |
 |---:|---|---:|---|
-| 11 | Potentiometer | 1 | Simulated temperature sensor |
-| 12 | Two-digit seven-segment display or two single digits | 1 set | Temperature display |
-| 13 | Green LED | 1 | Normal temperature indicator |
-| 14 | Yellow LED | 1 | High temperature indicator |
-| 15 | Red LED | 1 | Over-temperature indicator |
-| 16 | DC motor or fan model | 1 | Fan output |
-| 17 | NPN transistor or MOSFET | 1 | Fan driver |
-| 18 | Diode | 1 | Motor flyback protection |
-| 19 | Resistors | several | LED current limiting, driver base/gate resistor |
+| 11 | 滑动变阻器 | 1 | 模拟温度传感器 |
+| 12 | 两位数码管 | 1 组 | 温度显示 |
+| 13 | 绿 LED | 1 | 正常温度指示 |
+| 14 | 黄 LED | 1 | 温度偏高指示 |
+| 15 | 红 LED | 1 | 温度超高指示 |
+| 16 | 直流电机/风扇模型 | 1 | 风扇输出 |
+| 17 | 三极管或 MOSFET | 1 | 风扇驱动 |
+| 18 | 二极管 | 1 | 电机续流保护 |
+| 19 | 电阻 | 若干 | 限流和驱动 |
 
-## Proteus Debug Instruments
+## Proteus 调试仪器
 
-| No. | Instrument | Purpose |
-|---:|---|---|
-| 1 | DC voltmeter | Check potentiometer voltage |
-| 2 | Logic probe | Check digital output states |
-| 3 | Oscilloscope | Observe PWM waveform |
-| 4 | Logic analyzer | Optional timing/debugging |
-
-## Notes
-
-- The final component list in the report should match the actual Proteus schematic.
-- If the design adds `8259A`, add it to the interface list.
-- If the display uses common-anode components, note the required inverted segment code.
-- If the fan is represented only by a logic probe or LED in simulation, explain that it represents the fan drive signal.
+| 仪器 | 用途 |
+|---|---|
+| 电压表 | 检查滑动变阻器输出 |
+| 逻辑探针 | 检查数字电平 |
+| 示波器 | 观察 PWM 波形 |
+| 逻辑分析仪 | 可选，用于时序调试 |
 

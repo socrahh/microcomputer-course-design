@@ -1,298 +1,182 @@
-# Design Outline
+# 总体设计思路
 
-## Purpose
+## 设计目标
 
-This file defines the high-level design route for the course project before detailed circuit wiring, port allocation, or assembly implementation begins.
+本课程设计题目为 **智能温度监测与风扇调速系统设计**。
 
-Project topic: **Intelligent Temperature Monitoring and Fan Speed Control System Design**
+系统通过滑动变阻器模拟温度传感器输出电压，使用 `ADC0809/ADC0808` 完成模数转换，再由 `8086` 微处理器进行数据处理、温度换算、状态判断和风扇调速控制。
 
-The final system should simulate temperature input, acquire analog data through an ADC, process the result with an 8086-based microcomputer system, display the temperature, indicate the temperature state, and control fan speed according to temperature ranges.
+最终实现：
 
-## Design Direction
+- 读取 `0-5V` 模拟电压。
+- 换算为 `0-50℃` 温度。
+- 两位数码管显示温度整数值。
+- 三色 LED 显示温度状态。
+- 风扇根据温度分档调速。
+- 尽量加入 `8253` 定时和中断相关内容以争取加分。
 
-The project should use a bonus-friendly route:
+## 总体路线
 
-- Use `ADC0809` or `ADC0808` for analog-to-digital conversion.
-- Use `8255` as the main parallel I/O interface.
-- Use `8253` as the timing source.
-- Prefer a timer-interrupt time base for periodic sampling, display refresh, and software PWM.
-- Keep a polling-based fallback plan for Proteus debugging if interrupt simulation becomes unstable.
+采用“先基本功能，后加分功能”的路线：
 
-This route supports the required functions and also gives room to claim the timer and interrupt bonus items in the report.
+1. 先完成 `8086 -> 8255 -> LED` 输出测试。
+2. 再完成数码管显示。
+3. 再加入 ADC 采样和温度换算。
+4. 再加入状态灯和风扇开关控制。
+5. 再加入软件 PWM。
+6. 最后加入 `8253` 定时和可选中断服务。
 
-## Overall Architecture
+这样做的好处是每一步都能独立验证，Proteus 出问题时容易定位。
 
-The system can be divided into seven modules:
+## 系统模块划分
 
-1. Temperature input module
-2. ADC acquisition module
-3. 8086 minimum system and address decoding module
-4. 8255 parallel I/O control module
-5. 8253 timing and PWM time-base module
-6. Display and status indication module
-7. Fan drive module
+系统分为七个模块：
 
-High-level data flow:
+1. 温度输入模块
+2. ADC 采集模块
+3. `8086` 最小系统与地址译码模块
+4. `8255` 并行接口模块
+5. `8253` 定时/PWM 时基模块
+6. 数码管显示与状态指示模块
+7. 风扇驱动模块
+
+## 数据流
 
 ```text
-Potentiometer
+滑动变阻器
   -> ADC0809/ADC0808
-  -> 8255 input port
-  -> 8086 processing
-  -> 8255 output ports
-  -> seven-segment display / status LEDs / fan drive signal
+  -> 8255 输入端口
+  -> 8086 数据处理
+  -> 8255 输出端口
+  -> 数码管 / 状态灯 / 风扇驱动
 ```
 
-High-level timing flow:
+## 定时控制流
 
 ```text
-8253 periodic timing
-  -> interrupt or polling time base
-  -> ADC sampling schedule
-  -> display refresh schedule
-  -> PWM duty-cycle update
+8253 定时输出
+  -> 轮询时基或中断时基
+  -> 数码管刷新
+  -> PWM 计数
+  -> ADC 周期采样
 ```
 
-## Module Ideas
+## 温度输入模块
 
-## 1. Temperature Input Module
+使用滑动变阻器产生 `0-5V` 模拟电压，对应 `0-50℃`。
 
-Use a sliding potentiometer to generate an adjustable analog voltage.
+在 Proteus 中，第一步应先用电压表确认滑动变阻器输出能从 `0V` 平滑变化到 `5V`。
 
-The voltage range is:
+## ADC 采集模块
+
+使用 `ADC0809` 或 `ADC0808`，默认只使用 `IN0` 通道。
+
+温度换算公式：
 
 ```text
-0-5V -> 0-50 deg C
+温度 ≈ ADC值 × 50 / 255
 ```
 
-In Proteus, the user should first verify that the potentiometer output can smoothly change from `0V` to `5V`. This module is the easiest first checkpoint before connecting the ADC.
-
-## 2. ADC Acquisition Module
-
-Use `ADC0809` or `ADC0808`.
-
-The ADC converts the potentiometer voltage into an 8-bit digital value. The 8086 controls ADC start and channel selection through `8255`, then reads the conversion result through an `8255` input port.
-
-Conceptual conversion:
+ADC 为 8 位，输出范围是 `0-255`，因此分辨率约为：
 
 ```text
-ADC value range: 0-255
-Temperature range: 0-50 deg C
-Temperature ~= ADC_value * 50 / 255
+50 / 255 ≈ 0.196℃/计数
 ```
 
-For the assembly program, integer approximation is acceptable. The report can explain that the ADC resolution is about:
+报告中可以说明本设计显示整数温度，精度满足课程设计要求。
+
+## 8255 接口模块
+
+`8255` 作为主要并行接口芯片，负责：
+
+- 读取 ADC 的 8 位数字量。
+- 输出数码管段码。
+- 控制 ADC 启动和输出允许。
+- 控制两位数码管位选。
+- 控制绿、黄、红 LED。
+- 输出风扇 PWM 信号。
+
+为了保持电路简单，基础方案使用一片 `8255`。
+
+## 8253 定时与 PWM 模块
+
+`8253` 用作定时来源，推荐方案：
+
+- 一个通道产生周期性时基。
+- 可用于数码管刷新、PWM 计数和周期采样。
+- 若 Proteus 稳定，可将 `8253` 输出接到 `8086 NMI`，作为中断加分实现。
+
+风扇控制目标：
 
 ```text
-50 / 255 ~= 0.196 deg C per count
+T < 25℃：风扇停转
+25℃ <= T < 30℃：低速，约 30% 占空比
+30℃ <= T <= 35℃：中速，约 60% 占空比
+T > 35℃：高速，约 90% 占空比
 ```
 
-The display can show integer temperature values.
+## 显示与状态指示
 
-## 3. 8086 System And Address Decoding Module
+两位数码管显示温度整数值：
 
-The hardware diagram should include:
+- 十位显示温度十位。
+- 个位显示温度个位。
+- 推荐使用动态扫描。
 
-- `8086`
-- memory
-- `74LS138` address decoder
-- `8255`
-- `8253`
-- `ADC0809/ADC0808`
-
-Detailed address allocation is not fixed in this outline. It should be defined in the hardware design stage, then recorded in `docs/hardware-notes.md`.
-
-The address plan should be simple and report-friendly. A later stage can assign continuous I/O address blocks to `8255` and `8253`.
-
-## 4. 8255 Parallel I/O Module
-
-The `8255` should act as the bridge between the 8086 and external devices.
-
-Candidate responsibilities:
-
-- Read ADC conversion data.
-- Output ADC control signals.
-- Output seven-segment display segment code and digit selection.
-- Output green/yellow/red LED state.
-- Output fan control signal.
-
-The exact port allocation should be chosen later based on Proteus wiring convenience and program clarity.
-
-Recommended principle:
-
-- Put ADC digital data on one full 8-bit port.
-- Put seven-segment segment data on one full 8-bit port.
-- Put control signals, digit selection, LEDs, and fan output on the remaining port bits.
-
-This keeps the program easier to explain in the report.
-
-## 5. 8253 Timing And PWM Module
-
-The preferred bonus-friendly plan is:
-
-- Use one `8253` channel to generate a periodic time base.
-- Use that time base to trigger periodic software tasks.
-- Use software PWM to control the fan output through `8255`.
-
-The time base can support:
-
-- ADC sampling every fixed interval.
-- Seven-segment display dynamic refresh.
-- PWM counter update for fan duty cycle.
-
-Duty-cycle targets:
+状态灯规则：
 
 ```text
-Temperature < 25 deg C: fan off
-25-30 deg C: about 30%
-30-35 deg C: about 60%
->35 deg C: about 90%
+T < 25℃：绿灯
+25℃ <= T <= 35℃：黄灯
+T > 35℃：红灯
 ```
 
-Proteus debugging should be staged:
+## 软件结构
 
-1. First run the fan output as simple on/off.
-2. Then add three duty-cycle levels.
-3. Finally add timer interrupt control if the base circuit is stable.
-
-## 6. Display And Status Indication Module
-
-Use two seven-segment digits to display integer temperature.
-
-Recommended display plan:
-
-- Dynamic scanning of two digits.
-- One digit displays tens.
-- One digit displays ones.
-
-Status LEDs:
+程序建议分为以下模块：
 
 ```text
-Temperature < 25 deg C: green
-25-35 deg C: yellow
-Temperature > 35 deg C: red
+主程序
+  -> 初始化 8255
+  -> 初始化 8253
+  -> 初始化中断向量（若使用中断）
+  -> 主循环
+
+ADC_SAMPLE：ADC 采样
+FILTER：数字滤波
+TEMP_CONVERT：温度换算
+DISPLAY_UPDATE：数码管刷新
+STATE_UPDATE：LED 和风扇档位判断
+PWM_UPDATE：软件 PWM 输出
+TIMER_ISR：定时中断服务程序
 ```
 
-The report should explain that the display module and LED module make system status visible during simulation.
+## 阈值规则
 
-## 7. Fan Drive Module
-
-The fan can be represented in Proteus by:
-
-- A DC motor model, if convenient.
-- Or an LED/logic probe/oscilloscope signal during early debugging.
-
-Recommended debugging order:
-
-1. Verify the fan control bit can change between `0` and `1`.
-2. Observe PWM waveform using a virtual oscilloscope or logic analyzer.
-3. Connect the fan or motor model after the PWM signal is stable.
-
-The final report should describe the output as a fan drive signal. If a transistor or driver circuit is used in the schematic, include it in the component list.
-
-## Software Structure
-
-The assembly program should be modular:
+本项目统一采用：
 
 ```text
-MAIN
-  -> initialize stack/data
-  -> initialize 8255
-  -> initialize 8253
-  -> initialize interrupt vector if interrupt mode is used
-  -> main loop
-
-ADC_SAMPLE
-  -> select ADC channel
-  -> start conversion
-  -> wait for conversion completion
-  -> read ADC value
-
-FILTER
-  -> smooth sampled values
-
-TEMP_CONVERT
-  -> convert ADC value to integer temperature
-
-DISPLAY_UPDATE
-  -> split temperature into tens and ones
-  -> output seven-segment code
-
-STATE_UPDATE
-  -> compare temperature thresholds
-  -> update LED state
-  -> update fan duty level
-
-PWM_UPDATE
-  -> compare PWM counter with duty threshold
-  -> output fan signal
-
-TIMER_ISR
-  -> update software counters
-  -> trigger display/PWM/sampling tasks
+T < 25：正常，绿灯，风扇停转
+25 <= T < 30：偏高，黄灯，低速
+30 <= T <= 35：偏高，黄灯，中速
+T > 35：超高，红灯，高速
 ```
 
-For reliability, the project can be implemented in layers:
+这样可以同时满足状态灯和风扇调速的要求。
 
-1. Basic polling version.
-2. Add dynamic display.
-3. Add fan duty control.
-4. Add `8253` timer.
-5. Add interrupt service routine.
+## Proteus 推进顺序
 
-This staged route makes Proteus debugging less painful and gives the report a clear development process.
+用户实际搭建 Proteus 时，按下面顺序推进：
 
-## Threshold Policy
+1. `8255` 输出 LED 测试。
+2. 数码管显示固定数字。
+3. ADC + 滑动变阻器采样。
+4. 显示温度值。
+5. 加入三色 LED 阈值判断。
+6. 风扇简单开关控制。
+7. 软件 PWM 波形。
+8. `8253` 定时。
+9. 中断加分实现。
 
-Use this threshold rule unless later changed:
-
-```text
-T < 25: normal, green, fan off
-25 <= T < 30: high, yellow, low speed
-30 <= T <= 35: high, yellow, medium speed
-T > 35: too high, red, high speed
-```
-
-This reconciles the LED requirement and the fan-speed requirement.
-
-## Proteus Work Strategy
-
-The user will personally build and run Proteus. The assistant should provide step-by-step wiring and debugging guidance.
-
-Recommended Proteus milestones:
-
-1. Place 8086 minimum system and verify clock/reset basics.
-2. Add memory and address decoder.
-3. Add `8255` and verify simple output to LEDs.
-4. Add seven-segment display and verify static or dynamic output.
-5. Add ADC and potentiometer, then verify ADC value reading.
-6. Add temperature threshold logic.
-7. Add fan output as a simple logic signal.
-8. Add PWM waveform and observe it.
-9. Add `8253` timing.
-10. Add interrupt mode if the earlier stages are stable.
-
-Each milestone should produce either a screenshot, a short note, or a confirmed result for the final report.
-
-## Report Integration
-
-This design outline maps directly into the report:
-
-- `设计要求`: use `REQUIREMENTS.md`.
-- `设计方案`: use this outline.
-- `系统硬件设计方案`: use future `docs/hardware-notes.md` and circuit screenshots.
-- `系统软件实现`: use future `docs/software-notes.md` and code.
-- `实验结果与分析`: use Proteus milestone screenshots and observations.
-- `总结`: discuss ADC precision, PWM stability, display refresh, Proteus debugging, and possible improvements.
-
-## Next Step
-
-The next stage should create `docs/hardware-notes.md` with:
-
-- Preliminary I/O address plan.
-- `8255` port allocation.
-- `8253` channel allocation.
-- ADC control signal plan.
-- Display and LED output plan.
-- Proteus wiring order.
+每一步都保存截图或记录结果，后面可以写入报告“实验结果与分析”。
 

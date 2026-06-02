@@ -1,40 +1,32 @@
-# Prompt For Next Agent
+# 给下一个 Agent 的提示词
 
-You are continuing a GitHub-based course design project.
+你正在继续一个中文课程设计项目。
 
-Repository purpose: complete a Microcomputer Principles and Applications course design titled **Intelligent Temperature Monitoring and Fan Speed Control System Design**.
+项目题目：**智能温度监测与风扇调速系统设计**。
 
-Important: The project is currently only organized for iteration and handoff. Do not assume concrete design has already started.
+用户希望项目通过 GitHub 迭代，并且所有关键内容都写入 Markdown，方便其他 agent 接手。
 
-Before doing any design work, read these files:
+请先阅读：
 
-1. `HANDOFF.md`
-2. `REQUIREMENTS.md`
-3. `PROJECT_STATUS.md`
+1. `PROJECT_STATUS.md`
+2. `TODO.md`
+3. `REQUIREMENTS.md`
 4. `DECISIONS.md`
-5. `TODO.md`
+5. `docs/design-outline.md`
+6. `docs/hardware-notes.md`
+7. `docs/software-notes.md`
+8. `docs/proteus-stage1-8255-test.md`
 
-Original assignment files are in `original/`. The `.txt` extracts are readable versions of the original `.doc` files.
+重要偏好：
 
-Current user preference:
+- Markdown 默认写中文。
+- 尽量争取加分项。
+- Proteus 必须能真实运行，但用户自己连线和运行。
+- 你负责指导步骤、排错和报告内容。
+- 不要直接交付完整 Proteus 文件。
+- 目前暂时不需要每一步都 push 到 GitHub，可以先本地提交。
 
-- The project should be versioned in GitHub.
-- Work should be easy for another agent to continue.
-- Decisions and progress should be recorded in Markdown.
-- The project should aim for bonus items as much as practical.
-- Proteus simulation must be genuinely runnable, but the user will personally build and run the Proteus circuit.
-- The assistant should guide specific Proteus wiring/debugging steps rather than only produce a finished file.
-- The final deliverable should be a complete, format-compliant course design report.
-- The user will add cover-page personal information at the end.
+当前下一步：
 
-When continuing:
+指导用户完成 Proteus 第一阶段 `8255` 输出测试，让 `8086 -> 8255 -> LED` 跑通。
 
-- Update `PROJECT_STATUS.md` after each meaningful step.
-- Update `TODO.md` when items are completed.
-- Add design decisions to `DECISIONS.md`.
-- Keep original files untouched.
-- Keep design choices compatible with bonus-friendly timer/PWM and possible interrupt implementation unless the user later changes direction.
-
-Likely next task:
-
-Start the overall design outline in `docs/design-outline.md`, keeping the scheme compatible with timer-based PWM and possible interrupt bonus implementation. Do not jump straight into final circuit wiring unless the user explicitly asks.

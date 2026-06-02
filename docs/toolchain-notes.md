@@ -1,62 +1,45 @@
-# Toolchain Notes
+# 工具链说明
 
-## Purpose
+## 目的
 
-The final assembly program must match the way Proteus loads and runs the 8086 program.
+最终汇编程序必须和 Proteus 的程序加载方式匹配。现在先记录注意事项，避免提前写出不能加载的代码。
 
-Before writing the final `.asm`, confirm the actual toolchain.
+## 可能路线
 
-## Possible Routes
+## 路线 A：DOS/EMU8086 风格程序
 
-## Route A: DOS/EMU8086-Style Program
+特点：
 
-Features:
+- 写起来比较简单。
+- 适合展示程序逻辑。
+- 可以使用 `.MODEL SMALL`、`.DATA`、`.CODE` 等结构。
 
-- Easier to write and test as an `.asm` program.
-- Can use `.MODEL SMALL`, `.DATA`, `.CODE`, and DOS-style setup.
-- Good for explaining program logic.
+限制：
 
-Limitations:
+- 不一定能直接对应裸机 `8086 + ROM` 的 Proteus 硬件系统。
 
-- A DOS-style `.EXE` or `.COM` does not directly represent a bare 8086 hardware system unless Proteus is configured to load it appropriately.
+## 路线 B：裸机 ROM 程序
 
-## Route B: Bare-Metal 8086 ROM Program
+特点：
 
-Features:
+- 更符合实际 `8086` 硬件仿真。
+- 程序需要汇编成 `.BIN` 或 `.HEX` 后加载进 ROM/EPROM。
+- 需要考虑复位入口、中断向量和内存映射。
 
-- More realistic for a Proteus 8086 hardware simulation.
-- Program is assembled into binary/hex and loaded into ROM/EPROM.
-- Reset vector and interrupt vector setup must be handled carefully.
+限制：
 
-Limitations:
+- 配置更复杂。
+- 必须知道 Proteus 具体如何加载程序。
 
-- More setup work.
-- Toolchain and memory map must be known.
+## 当前建议
 
-## Recommended Project Strategy
+先按模块写清楚程序逻辑，等用户在 Proteus 中确定程序加载方式后，再生成最终可运行版本。
 
-Use two layers:
+在最终写代码前必须确认：
 
-1. Write modular assembly logic that is easy to read in the report.
-2. Adapt the final source to the actual Proteus loading method once the user's Proteus environment is known.
-
-## Must Confirm Before Final Code
-
-- Which assembler will be used: MASM, TASM, EMU8086, or another tool.
-- Whether Proteus will load `.EXE`, `.COM`, `.BIN`, `.HEX`, or ROM image.
-- The memory address where the program starts.
-- Whether the design uses DOS-like execution or bare-metal reset execution.
-- Whether the interrupt route uses `NMI`, `INTR + 8259A`, or polling fallback.
-
-## Current Recommendation
-
-Do not write the final runnable assembly source until the first Proteus 8086 project is created and its program-loading method is known.
-
-However, it is safe to write staged test programs conceptually:
-
-- Stage 1: `8255` LED pattern test.
-- Stage 2: seven-segment fixed-number display.
-- Stage 3: ADC read test.
-- Stage 4: temperature display.
-- Stage 5: PWM/timer implementation.
+- 使用 MASM、TASM、EMU8086，还是其他工具。
+- Proteus 加载 `.EXE`、`.COM`、`.BIN`、`.HEX`，还是 ROM 镜像。
+- 程序起始地址。
+- 是否使用裸机复位执行。
+- 中断方案使用 `NMI`、`INTR + 8259A`，还是轮询退路。
 

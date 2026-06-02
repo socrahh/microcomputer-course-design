@@ -1,111 +1,101 @@
-# Requirements
+# 课程要求整理
 
-This file extracts the hard requirements from the course design assignment. Treat this as the current source of truth unless the user provides newer instructor requirements.
+本文件从课程设计任务书中提取硬性要求。后续如果老师有新的口头要求，应同步更新这里。
 
-## Course Goal
+## 课程设计题目
 
-The course design applies microcomputer principles and interface technology to a practical system. The expected abilities include:
+**智能温度监测与风扇调速系统设计**
 
-- Design a microcomputer application system based on actual functional requirements.
-- Design and explain hardware circuits involving CPU and interface chips.
-- Write and debug assembly language programs.
-- Consider functional extension or performance improvement when possible.
+## 功能要求
 
-## Assigned Topic
+1. 使用滑动变阻器模拟温度传感器输出信号。
+2. `0-5V` 对应 `0-50℃`。
+3. 使用 `ADC0809` 或 `ADC0808` 完成模数转换。
+4. CPU 定时采集温度数据。
+5. 对采集数据进行数字滤波。
+6. 使用 `8255` 完成并行控制。
+7. `8255` 需要完成：
+   - 控制 ADC 转换启动。
+   - 控制或固定 ADC 通道选择。
+   - 读取 ADC 数据。
+   - 控制两位数码管显示温度。
+   - 控制三色状态指示灯。
+   - 输出风扇驱动信号。
+8. 数码管显示读取到的温度。
+9. 状态灯要求：
+   - 绿色：温度正常，`<25℃`
+   - 黄色：温度偏高，`25-35℃`
+   - 红色：温度超高，`>35℃`
+10. 风扇三档调速：
+   - `<25℃`：风扇停转
+   - `25-30℃`：低速，约 `30%` 占空比
+   - `30-35℃`：中速，约 `60%` 占空比
+   - `>35℃`：高速，约 `90%` 占空比
 
-**Intelligent Temperature Monitoring and Fan Speed Control System Design**
+## 硬件要求
 
-## Functional Requirements
-
-1. Use a sliding potentiometer to simulate a temperature sensor output.
-2. The analog voltage range is `0-5V`, corresponding to `0-50 deg C`.
-3. Use `ADC0809` or `ADC0808` for analog-to-digital conversion.
-4. The CPU should periodically collect temperature data.
-5. Apply digital filtering to the sampled temperature data.
-6. Use `8255` for parallel control.
-7. `8255` should support:
-   - ADC conversion start control
-   - ADC channel selection
-   - ADC data reading
-   - Two-digit seven-segment display output
-   - Three-color status LED control
-   - Fan drive signal output
-8. Temperature display uses two seven-segment digits.
-9. Status LED logic:
-   - Green: temperature normal, `<25 deg C`
-   - Yellow: temperature high, `25-35 deg C`
-   - Red: temperature too high, `>35 deg C`
-10. Fan speed control:
-   - `<25 deg C`: fan off
-   - `25-30 deg C`: low speed, about `30%` duty cycle
-   - `30-35 deg C`: medium speed, about `60%` duty cycle
-   - `>35 deg C`: high speed, about `90%` duty cycle
-
-## Hardware Requirements
-
-The design diagram should include complete and clear connection lines for:
+电路图中应包含：
 
 - `8086` CPU
-- Memory
-- Address decoder `74LS138`
-- `ADC0809` or `ADC0808`
+- 存储器
+- 地址译码器 `74LS138`
+- `ADC0809/ADC0808`
 - `8253`
 - `8255`
-- Seven-segment display
-- Three-color status LED
-- Fan drive output
+- 数码管
+- 三色状态灯
+- 风扇驱动输出
 
-## Bonus Requirements
+图要清晰，连接线路要完整。
 
-- Using interrupt mode for output/control can receive extra credit.
-- Using a timer for PWM or timing can receive extra credit.
-- Completing a full circuit design and program can receive extra credit.
-- Actual hardware debugging implementation can receive extra credit.
+## 加分项
 
-## Report Requirements
+- 输出使用中断方式实现可加分。
+- 使用定时器实现可加分。
+- 完成完整电路设计及程序编写可加分。
+- 实际硬件调试实现可加分。
 
-The report should include:
+当前项目路线：尽量争取 `8253` 定时、PWM 和可选中断加分。
 
-- Cover page: student ID, name, class, major, instructor, course design time
-- Design task, purpose, and requirements
-- Overall scheme
-- System block diagram and circuit schematic, described by module
-- Program flowchart and process explanation
-- Experimental result and analysis
-- Design summary, including problems, limitations, improvements, and gains
-- References
-- Appendix materials:
-  - Hardware drawings
-  - Program listing with comments
-  - Program operation notes
-  - Component list
+## 报告要求
 
-## Grading
+报告内容包括：
 
-- Hardware design, circuit diagram, and Proteus simulation: `30`
-- Software flowchart and program, with comments as an assessment point: `30`
-- Report format, problem analysis, summary, improvement suggestions, and reflection: `40`
+- 封面：学号、姓名、班级、专业、指导教师、课程设计时间等。
+- 设计任务、目的和要求。
+- 总体方案。
+- 系统原理框图和电路原理图，并分模块说明。
+- 程序流程图和程序执行过程说明。
+- 实验结果与分析。
+- 设计总结：问题、不足、改进措施、收获。
+- 参考文献。
+- 附件：硬件图纸、程序清单、程序说明、元器件清单。
 
-## Formatting Requirements
+## 评分标准
 
-- Body text: SimSun, small fourth size
-- Western letters and Arabic numerals: Times New Roman
-- Line spacing: `1.25`
-- Body alignment: justified
-- Paragraph first-line indent: two Chinese characters
-- Main headings: bold SimHei, size 3, Chinese numbering such as `一、设计要求`
-- Secondary headings: size 4, numeric numbering such as `4.1 实验结果`
-- Images: centered, caption below, numbered sequentially
-- Tables: centered, caption above, numbered sequentially
-- Formulas: use Word/WPS/MathType/AxMath equation editor; important formulas are centered and numbered on the right
-- Delete all red instructional text from the final report
-- Reports must not be substantially identical to classmates' reports
+- 硬件设计、电路图和 Proteus 仿真：30 分。
+- 软件流程图和程序，注释是考察点：30 分。
+- 报告格式、问题分析、总结和认识：40 分。
 
-## Open Questions
+## 格式要求
 
-- Proteus simulation must be genuinely runnable by the user, but the assistant does not need to provide the final Proteus file.
-- The project should pursue bonus items where practical.
-- Whether exact I/O addresses are prescribed by the instructor.
-- Whether the seven-segment display should ultimately use common-cathode or common-anode components in Proteus.
-- Whether the instructor accepts fixed ADC channel selection for a single temperature input.
-- Whether the final interrupt implementation should use `NMI` or add `8259A`.
+- 正文：宋体小四。
+- 西文和数字：Times New Roman。
+- 行距：1.25 倍。
+- 正文两端对齐。
+- 每段开头空两个汉字。
+- 一级标题：黑体三号，中文序号，如“一、设计要求”。
+- 二级标题：四号，数字序号，如“4.1 实验结果”。
+- 图片：居中，题注在下方。
+- 表格：居中，题注在上方。
+- 公式：用公式编辑器，重要公式单独编号。
+- 最终报告中删除模板中的红色提示文字。
+- 报告不能雷同。
+
+## 待确认问题
+
+- Proteus 中最终采用共阴还是共阳数码管。
+- 老师是否接受 ADC 固定 `IN0` 通道。
+- 最终中断实现使用 `NMI` 还是加入 `8259A`。
+- 报告大致页数要求。
+

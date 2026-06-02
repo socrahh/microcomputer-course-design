@@ -1,76 +1,80 @@
-# TODO
+# 待办清单
 
-## Stage 0: Repository Setup
+## 阶段 0：项目初始化
 
-- [x] Create project folder structure.
-- [x] Archive original assignment files.
-- [x] Extract course requirements.
-- [x] Create handoff files for other agents.
-- [x] Initialize Git repository locally.
-- [x] Add remote repository.
-- [x] Commit initial project structure.
-- [x] Push to GitHub.
+- [x] 建立项目目录结构。
+- [x] 归档原始任务书和报告模板。
+- [x] 提取课程要求。
+- [x] 创建 agent 交接文件。
+- [x] 初始化本地 Git 仓库。
+- [x] 绑定 GitHub 远程仓库。
+- [x] 完成首个提交。
+- [x] 推送到 GitHub。
 
-## Stage 1: Requirement Confirmation
+## 阶段 1：需求确认
 
-- [x] Confirm whether to pursue bonus items.
-- [x] Confirm whether Proteus simulation is mandatory.
-- [x] Confirm whether the assembly program must be executable.
-- [x] Confirm personal information for the report cover.
-- [ ] Confirm expected report length.
-- [x] Confirm final report is required.
-- [x] Confirm user will personally operate Proteus while assistant provides guidance.
+- [x] 确认尽量追求加分项。
+- [x] 确认 Proteus 仿真必须真实可运行。
+- [x] 确认汇编程序需要能配合仿真运行。
+- [x] 确认最终需要完整格式工整的报告。
+- [x] 确认封面个人信息由用户最后自行填写。
+- [x] 确认用户自己操作 Proteus，助手负责指导。
+- [ ] 确认报告大致页数。
 
-## Stage 2: Overall Design Outline
+## 阶段 2：总体设计
 
-- [x] Draft system-level design idea.
-- [x] Draft system block diagram.
-- [x] Define input, processing, display, status indication, and fan control modules.
-- [x] Decide whether to use timer/PWM bonus implementation.
-- [x] Decide the exact interrupt strategy for bonus implementation.
+- [x] 完成系统总体设计思路。
+- [x] 完成系统框图草稿。
+- [x] 确定输入、采集、处理、显示、状态指示、风扇控制模块。
+- [x] 确定采用 `8253` 定时/PWM 加分路线。
+- [x] 确定中断加分优先考虑 `8253 -> NMI`，保留轮询退路。
 
-## Stage 3: Hardware Design
+## 阶段 3：硬件设计
 
-- [x] Define 8086 minimum system assumptions.
-- [x] Define preliminary memory and address decoding plan.
-- [x] Define 8255 port allocation.
-- [x] Define ADC0809/ADC0808 connection plan.
-- [x] Define 8253 timer/PWM connection plan.
-- [x] Define seven-segment display drive plan.
-- [x] Define LED and fan drive output plan.
-- [x] Prepare component list.
-- [ ] Confirm final Proteus component polarities and available models.
-- [x] Prepare Proteus construction checklist.
+- [x] 确定 `8086` 最小系统假设。
+- [x] 确定初步地址译码和 I/O 地址规划。
+- [x] 确定 `8255` 端口分配。
+- [x] 确定 `ADC0809/ADC0808` 连接思路。
+- [x] 确定 `8253` 通道用途。
+- [x] 确定数码管显示方案。
+- [x] 确定 LED 和风扇驱动方案。
+- [x] 完成元器件清单草稿。
+- [x] 完成 Proteus 搭建检查表。
+- [ ] 确认 Proteus 中可用器件型号和数码管极性。
+- [ ] 用户完成第一阶段 `8255` 输出测试。
 
-## Stage 4: Software Design
+## 阶段 4：软件设计
 
-- [x] Define program module structure.
-- [x] Plan initialization routines.
-- [x] Plan ADC sampling routine.
-- [x] Plan digital filtering routine.
-- [x] Plan temperature conversion routine.
-- [x] Plan display routine.
-- [x] Plan LED status routine.
-- [x] Plan fan PWM routine.
-- [ ] Add comments and operation notes.
-- [ ] Write runnable assembly source.
-- [ ] Confirm final assembler/toolchain.
-- [x] Document toolchain constraints and options.
-- [ ] Confirm final interrupt method in Proteus.
+- [x] 确定程序模块结构。
+- [x] 规划初始化程序。
+- [x] 规划 ADC 采样程序。
+- [x] 规划数字滤波程序。
+- [x] 规划温度换算程序。
+- [x] 规划数码管显示程序。
+- [x] 规划 LED 状态判断程序。
+- [x] 规划风扇 PWM 程序。
+- [x] 记录工具链约束。
+- [ ] 确认最终汇编工具链。
+- [ ] 编写第一阶段 `8255` 输出测试程序。
+- [ ] 编写完整可运行汇编程序。
+- [ ] 确认最终中断实现方式。
 
-## Stage 6: Proteus Milestones
+## 阶段 5：Proteus 里程碑
 
-- [x] Document Stage 1 `8255` output test.
-- [ ] User completes Stage 1 `8255` output test in Proteus.
-- [ ] Document Stage 2 seven-segment display test.
-- [ ] User completes Stage 2 seven-segment display test in Proteus.
-- [ ] Document Stage 3 ADC input test.
-- [ ] User completes Stage 3 ADC input test in Proteus.
+- [x] 写好第一阶段 `8255` 输出测试说明。
+- [ ] 用户完成第一阶段 `8255` 输出测试。
+- [ ] 写好第二阶段数码管显示测试说明。
+- [ ] 用户完成第二阶段数码管显示测试。
+- [ ] 写好第三阶段 ADC 输入测试说明。
+- [ ] 用户完成第三阶段 ADC 输入测试。
+- [ ] 完成温度显示、状态灯、风扇 PWM、8253、中断测试。
 
-## Stage 5: Report
+## 阶段 6：报告
 
-- [ ] Draft report in Markdown.
-- [ ] Convert or write final Word report using the provided template.
-- [ ] Insert diagrams, tables, captions, and appendices.
-- [ ] Check formatting requirements.
-- [ ] Prepare final submission package.
+- [ ] 编写报告 Markdown 草稿。
+- [ ] 按模板生成或整理 Word 报告。
+- [ ] 插入框图、电路图、流程图、仿真截图和题注。
+- [ ] 加入程序清单和元器件清单。
+- [ ] 检查格式：宋体小四、1.25 倍行距、两端对齐。
+- [ ] 生成最终提交版。
+

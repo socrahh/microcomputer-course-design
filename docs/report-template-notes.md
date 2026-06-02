@@ -1,6 +1,8 @@
-# Report Template Notes
+# 报告模板说明
 
-## Required Report Structure
+## 报告结构
+
+建议按模板写：
 
 1. 设计要求
 2. 设计方案
@@ -11,24 +13,24 @@
 7. 参考文献
 8. 附录
 
-## Formatting
+## 格式要求
 
-- Body text: 宋体小四
-- Western letters and Arabic numerals: Times New Roman
-- Line spacing: 1.25
-- Body alignment: justified
-- Paragraph first-line indent: two Chinese characters
-- Level-1 title: 黑体三号, Chinese numbering
-- Level-2 title: 四号, numeric numbering
-- Image caption: below image, centered
-- Table caption: above table, centered
-- Delete all red instructional text in final report
+- 正文：宋体小四。
+- 英文和数字：Times New Roman。
+- 行距：1.25 倍。
+- 正文两端对齐。
+- 段首空两个汉字。
+- 一级标题：黑体三号，中文序号。
+- 二级标题：四号，数字序号。
+- 图片居中，题注在图片下方。
+- 表格居中，题注在表格上方。
+- 最终删除模板中的红色提示文字。
 
-## Writing Notes
+## 写作提醒
 
-- The final report should be technically focused.
-- Non-technical reflection in the summary should be short, around 150 Chinese characters or less.
-- Avoid copying classmates' reports.
-- Images should be technically correct and visually proportional.
-- Tables should be numbered and formatted consistently.
+- 报告以技术总结为主。
+- 非技术感悟不要写太长，约 150 字以内。
+- 不要照抄同学报告。
+- 图片大小要适中，题注统一。
+- 程序清单需要有注释。
 

@@ -1,30 +1,24 @@
-# Software Notes
+# 软件设计规划
 
-## Purpose
+## 目标
 
-This file defines the preliminary software plan for the 8086 assembly program.
+本文件规划 `8086` 汇编程序结构。它不是最终源码，而是后续写程序和报告“软件设计”部分的依据。
 
-It is not the final assembly source code. It is the program design map that later code and report sections should follow.
+## 程序实现路线
 
-## Software Design Route
+按阶段实现：
 
-Use a staged implementation:
+1. `8255` 初始化和输出测试。
+2. 数码管固定数字显示。
+3. ADC 采样测试。
+4. 温度换算。
+5. LED 阈值控制。
+6. 风扇开关控制。
+7. 软件 PWM。
+8. `8253` 定时。
+9. `NMI` 或其他中断方式实现加分。
 
-1. Basic `8255` initialization and output test.
-2. Seven-segment display test.
-3. ADC sampling test.
-4. Temperature conversion.
-5. LED threshold control.
-6. Fan on/off control.
-7. Software PWM.
-8. `8253` timing.
-9. Timer-interrupt or `NMI` service routine for bonus implementation.
-
-This matches the hardware milestones in `docs/hardware-notes.md`.
-
-## I/O Address Constants
-
-Use the preliminary address plan from the hardware notes:
+## I/O 地址常量
 
 ```asm
 PORTA_8255   EQU 300H
@@ -38,418 +32,211 @@ CNT2_8253    EQU 314H
 CTRL_8253    EQU 316H
 ```
 
-If the hardware address plan changes, update these constants first.
+## 8255 初始化
 
-## 8255 Control Word
-
-Use mode 0:
+工作方式：
 
 ```text
-Port A: input
-Port B: output
-Port C: output
+Port A：输入
+Port B：输出
+Port C：输出
+方式 0
 ```
 
-Control word:
+控制字：
 
 ```asm
 MOV AL, 90H
 OUT CTRL_8255, AL
 ```
 
-## Port C Bit Masks
+## Port C 位定义
 
-Use a software shadow variable for Port C.
-
-Reason: Port C controls many outputs. The program should update one bit without accidentally changing other bits.
+由于 `Port C` 同时控制很多信号，程序中应设置一个 `PC_SHADOW` 变量保存当前输出状态，避免改一个位时误改其他位。
 
 ```asm
 PC_ADC_START  EQU 00000001B ; PC0, ADC START/ALE
 PC_ADC_OE     EQU 00000010B ; PC1, ADC OE
-PC_DIGIT_ONE  EQU 00000100B ; PC2
-PC_DIGIT_TEN  EQU 00001000B ; PC3
-PC_LED_GREEN  EQU 00010000B ; PC4
-PC_LED_YELLOW EQU 00100000B ; PC5
-PC_LED_RED    EQU 01000000B ; PC6
-PC_FAN_PWM    EQU 10000000B ; PC7
+PC_DIGIT_ONE  EQU 00000100B ; PC2, 个位
+PC_DIGIT_TEN  EQU 00001000B ; PC3, 十位
+PC_LED_GREEN  EQU 00010000B ; PC4, 绿灯
+PC_LED_YELLOW EQU 00100000B ; PC5, 黄灯
+PC_LED_RED    EQU 01000000B ; PC6, 红灯
+PC_FAN_PWM    EQU 10000000B ; PC7, 风扇 PWM
 ```
 
-Recommended variable:
+## 主要变量
 
 ```asm
-PC_SHADOW DB 00H
+ADC_RAW       DB 00H ; 最新 ADC 值
+ADC_FILTERED  DB 00H ; 滤波后 ADC 值
+TEMP_VALUE    DB 00H ; 温度整数，0-50
+TEMP_TENS     DB 00H ; 温度十位
+TEMP_ONES     DB 00H ; 温度个位
+
+PWM_COUNT     DB 00H ; 0-9
+PWM_DUTY      DB 00H ; 0,3,6,9
+DISPLAY_POS   DB 00H ; 0=个位，1=十位
+SAMPLE_FLAG   DB 00H ; 采样标志
+PC_SHADOW     DB 00H ; Port C 输出影子变量
 ```
 
-Whenever a Port C bit changes:
+## 数码管段码表
 
-1. Modify `PC_SHADOW`.
-2. Output `PC_SHADOW` to `PORTC_8255`.
-
-## Main Variables
-
-Recommended variables:
-
-```asm
-ADC_RAW      DB 00H ; latest ADC value
-ADC_FILTERED DB 00H ; filtered ADC value
-TEMP_VALUE   DB 00H ; integer temperature, 0-50
-TEMP_TENS    DB 00H
-TEMP_ONES    DB 00H
-
-PWM_COUNT    DB 00H ; 0-9
-PWM_DUTY     DB 00H ; 0,3,6,9
-
-DISPLAY_POS  DB 00H ; 0=ones, 1=tens
-SAMPLE_FLAG  DB 00H ; set by timer tick when ADC should be sampled
-```
-
-For a simple filter:
-
-```asm
-SAMPLE0 DB 00H
-SAMPLE1 DB 00H
-SAMPLE2 DB 00H
-SAMPLE3 DB 00H
-```
-
-## Segment Code Table
-
-Assume common-cathode seven-segment displays.
+默认共阴数码管：
 
 ```asm
 SEG_TABLE DB 3FH,06H,5BH,4FH,66H,6DH,7DH,07H,7FH,6FH
 ```
 
-Meaning:
+如果 Proteus 使用共阳数码管，需要将段码取反。
 
-```text
-0 -> 3FH
-1 -> 06H
-2 -> 5BH
-3 -> 4FH
-4 -> 66H
-5 -> 6DH
-6 -> 7DH
-7 -> 07H
-8 -> 7FH
-9 -> 6FH
-```
-
-If common-anode displays are used in Proteus, invert these codes.
-
-## Program Structure
-
-Recommended structure:
+## 主程序结构
 
 ```text
 START
-  -> initialize data segment and stack
-  -> initialize 8255
-  -> initialize 8253
-  -> initialize interrupt vector if using NMI/interrupt
-  -> clear outputs
-  -> enter MAIN_LOOP
+  -> 初始化数据段和堆栈
+  -> 初始化 8255
+  -> 初始化 8253
+  -> 若使用中断，则设置中断向量
+  -> 清空输出
+  -> 进入主循环
 
 MAIN_LOOP
-  -> if polling version:
-       sample ADC
-       filter
-       convert temperature
-       update state
-       refresh display
-       update PWM
-  -> if interrupt version:
-       process flags set by timer ISR
-       keep main loop simple
+  -> 采样 ADC
+  -> 数字滤波
+  -> 温度换算
+  -> 拆分十位/个位
+  -> 更新 LED 状态
+  -> 更新风扇 PWM 档位
+  -> 刷新数码管
+  -> 循环
 ```
 
-## Initialization Plan
+加入中断后，主循环只处理采样和温度计算，定时中断中处理数码管刷新和 PWM。
 
-`INIT_8255`:
+## ADC 采样程序
+
+流程：
 
 ```text
-1. Write 90H to 8255 control port.
-2. Clear Port B.
-3. Clear Port C shadow.
-4. Output Port C shadow.
+1. 设置 PC0=1，启动 ADC。
+2. 短延时。
+3. 设置 PC0=0。
+4. 等待转换完成。
+5. 设置 PC1=1，允许 ADC 输出。
+6. 从 Port A 读取数据。
+7. 设置 PC1=0。
 ```
 
-`INIT_8253`:
+初期版本可用固定延时，后期可改为检测 `EOC`。
 
-Counter 0 can be used as a periodic tick source.
+## 数字滤波
 
-If the input clock is `1 MHz` and a `1 ms` tick is wanted:
+采用四次采样平均：
 
 ```text
-count = 1000
+连续采样 4 次 -> 求和 -> 除以 4 -> 得到滤波值
 ```
 
-Mode control word for Counter 0:
+在汇编中可用右移两位实现除以 4。
 
-```asm
-MOV AL, 34H ; Counter 0, LSB/MSB, mode 2, binary
-OUT CTRL_8253, AL
-MOV AX, 1000
-OUT CNT0_8253, AL
-MOV AL, AH
-OUT CNT0_8253, AL
-```
+## 温度换算
 
-Counter 1 may provide ADC clock:
-
-```asm
-MOV AL, 74H ; Counter 1, LSB/MSB, mode 2, binary
-OUT CTRL_8253, AL
-```
-
-The exact count value depends on the actual clock connected in Proteus.
-
-## ADC Sampling Routine
-
-`ADC_SAMPLE`:
+公式：
 
 ```text
-1. Set PC0=1 to pulse START/ALE.
-2. Short delay.
-3. Set PC0=0.
-4. Wait fixed conversion delay.
-5. Set PC1=1 to enable ADC output.
-6. Read Port A into ADC_RAW.
-7. Set PC1=0.
+温度 ≈ ADC值 × 50 / 255
 ```
 
-Polling delay is acceptable in the first runnable version.
-
-If `EOC` is later connected, replace the fixed delay with EOC polling.
-
-## Digital Filtering
-
-Use a four-sample average filter.
-
-Reason:
-
-- Easy to implement in assembly.
-- Easy to explain in the report.
-- Reduces jitter from ADC input.
-
-Process:
-
-```text
-1. Read four ADC samples.
-2. Add them into AX.
-3. Divide by 4 using SHR AX, 2.
-4. Store the low byte as ADC_FILTERED.
-```
-
-This is enough for the course design and avoids complicated filter code.
-
-## Temperature Conversion
-
-Use:
-
-```text
-Temperature ~= ADC_value * 50 / 255
-```
-
-8086-friendly calculation:
+汇编思路：
 
 ```asm
 MOV AL, ADC_FILTERED
 MOV AH, 00H
 MOV BL, 50
-MUL BL          ; AX = ADC * 50
+MUL BL
 MOV BL, 255
-DIV BL          ; AL = quotient, AH = remainder
+DIV BL
 MOV TEMP_VALUE, AL
 ```
 
-The result is an integer from `0` to `50`.
+得到 `0-50` 的整数温度。
 
-## Digit Split
+## 数码管刷新
 
-`SPLIT_DIGITS`:
-
-```asm
-MOV AL, TEMP_VALUE
-MOV AH, 00H
-MOV BL, 10
-DIV BL
-MOV TEMP_TENS, AL
-MOV TEMP_ONES, AH
-```
-
-## Display Refresh
-
-Use dynamic scanning.
-
-`DISPLAY_REFRESH` alternates between ones and tens:
+动态扫描：
 
 ```text
-If DISPLAY_POS = 0:
-  output ones segment code to Port B
-  enable ones digit, disable tens digit
-  DISPLAY_POS = 1
-Else:
-  output tens segment code to Port B
-  enable tens digit, disable ones digit
-  DISPLAY_POS = 0
+显示个位：
+  Port B 输出个位段码
+  PC2 有效，PC3 无效
+
+显示十位：
+  Port B 输出十位段码
+  PC3 有效，PC2 无效
 ```
 
-The display refresh should run much faster than ADC sampling.
+刷新频率要高于 ADC 采样频率，否则会闪烁。
 
-Recommended timing idea:
-
-- Display refresh: every timer tick or every few milliseconds.
-- ADC sampling: every 100-200 ms.
-- PWM update: every timer tick.
-
-## Threshold And State Logic
-
-Use this policy:
+## LED 和风扇档位判断
 
 ```text
-T < 25:
-  green LED on
-  fan duty = 0
+T < 25：
+  绿灯亮，PWM_DUTY=0
 
-25 <= T < 30:
-  yellow LED on
-  fan duty = 3
+25 <= T < 30：
+  黄灯亮，PWM_DUTY=3
 
-30 <= T <= 35:
-  yellow LED on
-  fan duty = 6
+30 <= T <= 35：
+  黄灯亮，PWM_DUTY=6
 
-T > 35:
-  red LED on
-  fan duty = 9
+T > 35：
+  红灯亮，PWM_DUTY=9
 ```
 
-`STATE_UPDATE` should:
+## 软件 PWM
 
-1. Clear LED bits in `PC_SHADOW`.
-2. Compare `TEMP_VALUE`.
-3. Set one LED bit.
-4. Set `PWM_DUTY`.
-5. Output updated `PC_SHADOW`.
-
-## PWM Routine
-
-Use 10-step software PWM.
-
-`PWM_UPDATE`:
+使用 10 级 PWM：
 
 ```text
-1. PWM_COUNT = PWM_COUNT + 1.
-2. If PWM_COUNT >= 10, set PWM_COUNT = 0.
-3. If PWM_COUNT < PWM_DUTY, set PC7.
-4. Else clear PC7.
-5. Output PC_SHADOW to Port C.
+PWM_COUNT 每个定时节拍加 1
+如果 PWM_COUNT >= 10，则清零
+如果 PWM_COUNT < PWM_DUTY，则 PC7=1
+否则 PC7=0
 ```
 
-Duty values:
+占空比：
 
 ```text
 0 -> 0%
-3 -> about 30%
-6 -> about 60%
-9 -> about 90%
+3 -> 约 30%
+6 -> 约 60%
+9 -> 约 90%
 ```
 
-This is simple, visible on a Proteus oscilloscope, and easy to describe in the report.
+## 8253 与中断策略
 
-## Timer Interrupt Strategy
+推荐加分路线：
 
-Preferred bonus route:
+- `8253` 计数器 0 产生周期性时基。
+- 可将输出接到 `8086 NMI`。
+- `NMI` 使用 2 型中断。
+- 中断服务程序只做短任务：数码管刷新、PWM 更新、计数节拍。
 
-- Use `8253` Counter 0 as a periodic tick source.
-- Connect Counter 0 output to `8086` `NMI`.
-- Use the type-2 interrupt service routine as the timer tick handler.
+主循环负责较重任务：ADC 采样、滤波、温度换算、状态判断。
 
-Reason:
+如果 Proteus 中中断不稳定，可退回轮询/软件延时版本，保证最终仿真能跑。
 
-`NMI` avoids the need for a full `8259A` interrupt controller. It is simpler for a course design simulation. The report should explain that the timer output generates an interrupt-like periodic service mechanism.
+## 调试顺序
 
-Timer ISR responsibilities:
-
-```text
-TIMER_ISR
-  -> refresh one display digit
-  -> update PWM output
-  -> increment software tick counter
-  -> periodically set SAMPLE_FLAG
-  -> IRET
-```
-
-The main loop can then do heavier work:
-
-```text
-MAIN_LOOP
-  -> if SAMPLE_FLAG = 1:
-       clear SAMPLE_FLAG
-       ADC_SAMPLE
-       FILTER
-       TEMP_CONVERT
-       SPLIT_DIGITS
-       STATE_UPDATE
-  -> repeat
-```
-
-This keeps the ISR short and stable.
-
-## NMI Vector Note
-
-8086 `NMI` uses interrupt type `2`.
-
-Interrupt vector table location:
-
-```text
-Type 2 offset: 0000:0008
-Type 2 segment: 0000:000A
-```
-
-In a DOS-style test program, the vector can be installed by writing to the interrupt vector table. In a bare Proteus/ROM-style system, the vector setup depends on how the program is loaded. This should be checked during the actual Proteus/software stage.
-
-Fallback:
-
-If interrupt simulation is unstable, keep `8253` as a polled timing source or use software delay. The report can still present the timer-based design and describe the debugging limitation honestly if needed.
-
-## Debugging Order
-
-Recommended software debugging order:
-
-1. Output fixed patterns to `8255` Port B and Port C.
-2. Display fixed numbers on the two seven-segment digits.
-3. Read ADC value and watch it change with potentiometer voltage.
-4. Convert ADC value to temperature.
-5. Display temperature.
-6. Turn LEDs on according to threshold.
-7. Turn fan output on/off according to threshold.
-8. Add 10-step software PWM.
-9. Add `8253` timing.
-10. Add NMI/interrupt service routine.
-
-Do not start by writing the full final program. Each stage should be independently testable.
-
-## Report Notes
-
-The software section of the report should include:
-
-- Program design idea.
-- Main program flowchart.
-- ADC sampling routine.
-- Digital filtering routine.
-- Temperature conversion formula.
-- Display refresh routine.
-- Threshold judgment routine.
-- PWM control routine.
-- Timer interrupt routine, if implemented.
-- Program listing with comments in the appendix.
-
-## Current Open Software Questions
-
-- Which assembler/toolchain will be used for the final 8086 program.
-- How Proteus will load the program into the 8086 system.
-- Whether the final simulation will use `NMI`, `INTR + 8259A`, or a polling fallback.
-- Whether seven-segment polarity in Proteus will require inverted segment codes.
+1. Port B 输出 `55H/AAH`。
+2. 数码管显示固定数字。
+3. 读取 ADC 值。
+4. 显示温度。
+5. LED 阈值判断。
+6. 风扇开关。
+7. 软件 PWM。
+8. `8253` 定时。
+9. 中断服务程序。
 

@@ -1,61 +1,57 @@
-# Project Status
+# 项目状态
 
-Last updated: 2026-06-02
+最后更新：2026-06-02
 
-## Status
+## 当前状态
 
-Project infrastructure has been created, workflow decisions have been confirmed, the high-level design outline has been drafted, and preliminary hardware/software plans have been written.
+项目基础结构已经建立，需求路线已经确认，总体设计、硬件规划、软件规划和第一阶段 Proteus 测试说明已经完成。
 
-The original course plan and report template have been read and archived. Requirements have been extracted into Markdown. The project is ready for iterative work in GitHub and for handoff to another agent.
+当前本地 Git 分支领先远程 2 个提交，尚未上传 GitHub。用户已说明暂时不需要每一步都上传。
 
-Confirmed direction:
+## 已确认路线
 
-- Pursue bonus-friendly implementation as much as practical.
-- Proteus simulation must be genuinely runnable, but the user will personally connect and run it.
-- The assistant should guide the Proteus construction and debugging process step by step.
-- The final deliverable should include a complete, format-compliant course design report.
-- Cover-page personal information will be filled in by the user at the end.
+- 尽量争取加分项。
+- Proteus 仿真必须能真实运行，但由用户自己连线和运行。
+- 助手负责给出具体搭建步骤、调试顺序、排错方法和报告内容。
+- 最终要提交完整、格式工整的课程设计报告。
+- 封面个人信息由用户最后自行补充。
+- 后续 Markdown 文档默认使用中文。
 
-## Completed
+## 已完成
 
-- Read the course design assignment.
-- Read the report template.
-- Identified the assigned topic.
-- Extracted hard requirements, report requirements, scoring rules, and format rules.
-- Created a repository-oriented folder structure.
-- Archived original files in `original/`.
-- Created handoff-oriented project documents.
-- Confirmed the project should aim for bonus items where practical.
-- Confirmed Proteus should be runnable and user-operated.
-- Confirmed the final report should be complete and format-compliant.
-- Drafted `docs/design-outline.md` as the overall system design route.
-- Chose a staged bonus-friendly route: `8253` timing plus timer-interrupt-compatible software PWM, with polling fallback for Proteus debugging.
-- Drafted `docs/hardware-notes.md` with preliminary I/O addresses, `8255` port allocation, ADC plan, `8253` channel plan, display plan, LED/fan plan, and Proteus construction milestones.
-- Drafted `docs/software-notes.md` with the program structure, I/O constants, control-word plan, ADC sampling method, filtering, temperature conversion, display refresh, threshold logic, PWM, and timer interrupt strategy.
-- Added `docs/component-list.md` as a preliminary component list.
-- Added `docs/proteus-checklist.md` as the user-facing staged Proteus build checklist.
-- Added `docs/system-block-diagram.md` with Mermaid source for report-ready system block diagrams.
-- Added `docs/proteus-stage1-8255-test.md` for the first Proteus build milestone.
-- Added `docs/toolchain-notes.md` to record assembly/Proteus loading constraints.
+- 阅读课程设计任务书。
+- 阅读课程设计报告模板。
+- 提取课程题目、功能要求、硬件要求、报告要求和评分标准。
+- 建立 GitHub 友好的项目目录。
+- 将原始 `.doc` 文件和导出的 `.txt` 文件归档到 `original/`。
+- 创建交接文档和待办清单。
+- 完成总体设计思路：`docs/design-outline.md`。
+- 完成初步硬件规划：`docs/hardware-notes.md`。
+- 完成初步软件规划：`docs/software-notes.md`。
+- 完成元器件清单草稿：`docs/component-list.md`。
+- 完成 Proteus 总检查表：`docs/proteus-checklist.md`。
+- 完成系统框图源文件：`docs/system-block-diagram.md`。
+- 完成第一阶段 Proteus 测试说明：`docs/proteus-stage1-8255-test.md`。
+- 记录工具链注意事项：`docs/toolchain-notes.md`。
 
-## Not Started
+## 尚未完成
 
-- Final image rendering of hardware block diagrams for report
-- Final Proteus component model confirmation
-- Final schematic drawing
-- Runnable assembly program
-- Program flowchart
-- Proteus simulation
-- Report drafting
+- 用户实际搭建 Proteus 第一阶段电路。
+- 确认 Proteus 中 `8086` 程序加载方式。
+- 编写可运行汇编程序。
+- 确认数码管共阴/共阳及段码极性。
+- 确认是否采用 `NMI` 或加入 `8259A` 实现中断加分。
+- 绘制最终电路图。
+- 保存仿真截图和实验结果。
+- 编写最终课程报告。
 
-## Important Constraint
+## 下一步
 
-Earlier, the user requested that no concrete design begin during repository setup. That setup is now complete. The next appropriate stage is requirement freezing and overall design planning, before detailed circuit wiring or assembly code.
+用户先完成 Proteus 第一阶段：
 
-## Recommended Next Step
+```text
+8086 -> 地址译码 -> 8255 -> LED/逻辑探针
+```
 
-Prepare the first runnable assembly skeleton and Proteus debugging checklist:
+目标是让 `8255` 的输出端口能显示 `55H` 和 `AAH` 交替变化。这个阶段跑通后，再继续数码管、ADC、温度显示、LED 状态和风扇 PWM。
 
-1. Confirm assembler/toolchain.
-2. Create a simple `8255` output test program.
-3. Then expand it toward display, ADC, threshold, PWM, and timer stages.

@@ -1,12 +1,8 @@
-# Proteus Checklist
+# Proteus 搭建检查表
 
-This checklist is for the user to build and verify the circuit manually in Proteus.
+用户在 Proteus 中按阶段搭建和验证。不要一次性把全部电路连完。
 
-Do not build the whole design at once. Complete one checkpoint, save a copy, then continue.
-
-## Save Versions
-
-Suggested Proteus file names:
+## 推荐保存版本
 
 ```text
 v01_8255_led_test.pdsprj
@@ -19,159 +15,113 @@ v07_8253_timing.pdsprj
 v08_interrupt_bonus.pdsprj
 ```
 
-This makes it easy to return to a working version.
+每完成一关就另存一个版本，出问题时可以退回。
 
-## Checkpoint 1: 8255 Output
+## 检查点 1：8255 输出
 
-Goal: prove that the CPU can write to `8255`.
+目标：证明 CPU 能写 `8255`。
 
-What to connect:
+预期结果：
 
-- 8086 system
-- address decoder
-- `8255`
-- LEDs or logic probes on an output port
+- LED 或逻辑探针能显示 `55H/AAH` 交替。
 
-Expected result:
+## 检查点 2：数码管显示
 
-- Writing `55H` and `AAH` changes the output pattern.
+目标：证明段码和位选正确。
 
-Screenshot to keep:
+预期结果：
 
-- LED/probe output showing a known pattern.
+- 能显示固定数字，例如 `25`、`30`、`35`。
 
-## Checkpoint 2: Seven-Segment Display
+重点检查：
 
-Goal: prove segment output and digit selection.
+- 共阴还是共阳。
+- 段线顺序是否为 `a,b,c,d,e,f,g,dp`。
+- 位选有效电平是否正确。
 
-What to connect:
+## 检查点 3：滑动变阻器和 ADC
 
-- `8255` Port B to segment lines.
-- Port C digit-enable bits to the two digits.
+目标：证明模拟输入能被 ADC 转换并读入。
 
-Expected result:
+预期结果：
 
-- Fixed test numbers such as `25`, `30`, and `35` display correctly.
+- 调高滑动变阻器电压，ADC 数值随之增大。
 
-Things to check:
+重点检查：
 
-- Common-cathode or common-anode polarity.
-- Segment order `a,b,c,d,e,f,g,dp`.
-- Digit-enable polarity.
+- ADC 参考电压。
+- ADC 时钟。
+- `START/ALE/OE` 控制信号。
+- 转换等待时间是否足够。
 
-## Checkpoint 3: Potentiometer And ADC
+## 检查点 4：温度显示
 
-Goal: prove analog input and ADC conversion.
+目标：显示整数温度。
 
-What to connect:
-
-- Potentiometer output to ADC `IN0`.
-- ADC data bus to `8255` Port A.
-- ADC `START/ALE` and `OE` to Port C bits.
-- ADC channel address lines to `000`.
-
-Expected result:
-
-- Increasing potentiometer voltage increases ADC value.
-
-Things to check:
-
-- ADC reference voltage.
-- ADC clock.
-- `OE` polarity.
-- Whether the conversion delay is long enough.
-
-## Checkpoint 4: Temperature Display
-
-Goal: display integer temperature.
-
-Expected approximate results:
-
-| Input voltage | Expected temperature |
+| 输入电压 | 预期温度 |
 |---:|---:|
 | `0V` | `00` |
 | `2.5V` | `25` |
 | `5V` | `50` |
 
-Minor deviation is acceptable because ADC conversion and integer division are approximate.
+允许有少量误差。
 
-## Checkpoint 5: LED Thresholds
+## 检查点 5：LED 阈值
 
-Goal: verify temperature state indication.
-
-Expected behavior:
-
-| Temperature | LED |
+| 温度 | 状态灯 |
 |---:|---|
-| `<25 deg C` | Green |
-| `25-35 deg C` | Yellow |
-| `>35 deg C` | Red |
+| `<25℃` | 绿灯 |
+| `25-35℃` | 黄灯 |
+| `>35℃` | 红灯 |
 
-Only one LED should be on at a time.
+同一时刻只亮一个灯。
 
-## Checkpoint 6: Fan Output
+## 检查点 6：风扇输出
 
-Goal: verify fan drive signal before PWM.
+先不要急着接电机。
 
-First test:
+第一步：
 
-- Below `25 deg C`: fan output low.
-- Above `25 deg C`: fan output high.
+- 用 LED 或逻辑探针看 `PC7`。
+- 低温输出低电平。
+- 高温输出高电平。
 
-Use an LED or logic probe before connecting the motor model.
+## 检查点 7：软件 PWM
 
-## Checkpoint 7: Software PWM
+用示波器或逻辑分析仪观察：
 
-Goal: verify duty-cycle control.
-
-Use oscilloscope or logic analyzer.
-
-Expected behavior:
-
-| Temperature | Duty |
+| 温度 | 预期占空比 |
 |---:|---:|
-| `<25 deg C` | `0%` |
-| `25-30 deg C` | about `30%` |
-| `30-35 deg C` | about `60%` |
-| `>35 deg C` | about `90%` |
+| `<25℃` | `0%` |
+| `25-30℃` | 约 `30%` |
+| `30-35℃` | 约 `60%` |
+| `>35℃` | 约 `90%` |
 
-Save oscilloscope screenshots for the report if possible.
+## 检查点 8：8253 定时
 
-## Checkpoint 8: 8253 Timing
+目标：确认 `8253` 能产生稳定周期信号。
 
-Goal: prove that `8253` produces a stable periodic signal.
+检查：
 
-What to check:
+- 计数器 0 输出波形。
+- 若计数器 1 给 ADC 提供时钟，也检查其输出波形。
 
-- Counter 0 output waveform.
-- Counter 1 output if used as ADC clock.
+## 检查点 9：中断加分
 
-Expected result:
+优先路线：
 
-- Oscilloscope shows a stable square wave or pulse waveform.
+- `8253` 计数器 0 输出接 `8086 NMI`。
+- 设置 2 型中断服务程序。
+- 中断中只做短任务：数码管刷新、PWM 更新、节拍计数。
 
-## Checkpoint 9: Interrupt Bonus
+如果 Proteus 中不稳定，则退回轮询版本，优先保证最终仿真能跑。
 
-Goal: use timer output to trigger periodic service.
+## 报告中建议保存的证据
 
-Preferred route:
-
-- Connect `8253` Counter 0 output to 8086 `NMI`.
-- Install type-2 interrupt service routine.
-- Keep ISR short: display refresh, PWM update, tick counter.
-
-Fallback:
-
-- If interrupt simulation is unstable, keep polling/timer-based software structure and document the limitation.
-
-## Evidence To Save For Report
-
-Save screenshots or notes for:
-
-- Full circuit overview.
-- ADC input voltage and displayed temperature.
-- Green/yellow/red LED states.
-- PWM waveform at different duty levels.
-- `8253` output waveform.
-- Final running simulation.
+- 总电路截图。
+- ADC 输入电压和显示温度。
+- 三种 LED 状态。
+- 不同占空比 PWM 波形。
+- `8253` 输出波形。
+- 最终运行截图。
 

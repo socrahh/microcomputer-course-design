@@ -1,36 +1,35 @@
-# Course Plan Extract
+# 课程任务书提取
 
-## Topic
+## 题目
 
 智能温度监测与风扇调速系统设计
 
-## Main Technical Requirements
+## 主要技术要求
 
-- Potentiometer simulates temperature sensor voltage.
-- `0-5V` corresponds to `0-50 deg C`.
-- `ADC0809` performs analog-to-digital conversion.
-- CPU periodically samples temperature and performs digital filtering.
-- `8255` handles ADC control, data reading, display, LED status, and fan output.
-- Two-digit seven-segment display shows temperature.
-- Green/yellow/red LEDs indicate normal/high/too-high temperature.
-- Fan speed is controlled in three duty-cycle levels.
-- Required diagram includes `8086`, memory, `74LS138`, `ADC0809/ADC0808`, `8253`, and `8255`.
+- 使用滑动变阻器模拟温度传感器输出。
+- `0-5V` 对应 `0-50℃`。
+- 使用 `ADC0809/ADC0808` 进行模数转换。
+- CPU 定时采集温度并进行数字滤波。
+- 使用 `8255` 控制 ADC、数码管、状态灯和风扇输出。
+- 使用两位数码管显示温度。
+- 使用绿、黄、红三色 LED 指示状态。
+- 风扇根据温度分档调速。
+- 电路图应包含 `8086`、存储器、`74LS138`、`ADC0809/ADC0808`、`8253`、`8255` 等。
 
-## Report Content
+## 报告内容
 
-- Design task
-- Design requirements
-- Hardware and software design
-- Program result description
-- System block diagram and circuit schematic
-- Program flowchart
-- Design summary
-- References
-- Appendix materials
+- 设计任务和要求。
+- 总体方案。
+- 系统框图和电路图。
+- 程序流程图。
+- 实验结果与分析。
+- 总结。
+- 参考文献。
+- 附件：图纸、程序清单、元器件清单。
 
-## Scoring
+## 评分
 
-- Hardware design and Proteus simulation: 30 points
-- Software flowchart and program comments: 30 points
-- Report format and summary: 40 points
+- 硬件设计和 Proteus 仿真：30 分。
+- 软件流程图和程序注释：30 分。
+- 报告格式和总结分析：40 分。
 

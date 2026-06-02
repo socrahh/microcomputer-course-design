@@ -1,23 +1,23 @@
-# Work Log
+# 工作日志
 
 ## 2026-05-30
 
-- Read original course design assignment.
-- Read original report template.
-- Extracted the topic, functional requirements, hardware requirements, report sections, formatting requirements, and grading rules.
-- Created repository-oriented folder structure.
-- Moved original `.doc` files and extracted `.txt` files into `original/`.
-- Created initial Markdown knowledge base and handoff documents.
-- Confirmed project route: aim for bonus items, guide the user through runnable Proteus simulation, and produce a complete formatted report.
+- 阅读课程设计任务书。
+- 阅读课程设计报告模板。
+- 提取课程题目、功能要求、硬件要求、报告结构、格式要求和评分标准。
+- 建立 GitHub 项目目录结构。
+- 将原始 `.doc` 文件和导出的 `.txt` 文件移动到 `original/`。
+- 创建初始 Markdown 知识库和交接文档。
+- 确认项目路线：尽量加分、用户自己完成 Proteus 仿真、最终输出完整格式报告。
 
 ## 2026-06-02
 
-- Drafted `docs/design-outline.md` with the overall system architecture.
-- Chose a staged bonus-friendly design route using `8253` timing and timer-interrupt-compatible software PWM.
-- Preserved a polling fallback path for Proteus debugging.
-- Updated project status and TODO items for the next hardware-planning stage.
-- Drafted `docs/hardware-notes.md` with preliminary hardware allocation and Proteus construction milestones.
-- Drafted `docs/software-notes.md` with preliminary program architecture and algorithm plans.
-- Added preliminary component list and Proteus build checklist.
-- Added Mermaid source for system block diagrams.
-- Added Stage 1 Proteus `8255` output test instructions and toolchain notes.
+- 编写 `docs/design-outline.md`，完成总体系统方案。
+- 确定分阶段加分路线：基础功能 -> PWM -> `8253` -> 可选中断。
+- 编写 `docs/hardware-notes.md`，完成初步硬件规划。
+- 编写 `docs/software-notes.md`，完成初步软件规划。
+- 添加元器件清单、Proteus 检查表、系统框图。
+- 添加 Proteus 第一阶段 `8255` 输出测试说明。
+- 添加工具链说明。
+- 根据用户反馈，将核心 Markdown 文档改为中文，并记录“后续文档默认中文”的规则。
+

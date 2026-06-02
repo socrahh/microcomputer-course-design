@@ -1,91 +1,100 @@
-# Decisions
+# 设计决策记录
 
-This file records project decisions so future agents do not accidentally redo or reverse them.
+这个文件用来记录已经确定的路线，避免后续自己或其他 agent 重复讨论、随意推翻。
 
-## D001: Treat The Work As A Versioned Project
+## D001：按 GitHub 工程组织课程设计
 
-Decision: Organize the course design as a GitHub-friendly engineering project rather than only a final Word report.
+决定：把本课程设计维护成一个可迭代项目，而不是只保存最终报告。
 
-Reason: The user wants iterative versioning and wants other agents to be able to continue the work.
+原因：用户希望后续可以持续迭代，也可以让其他 agent 接手。
 
-Status: Accepted.
+状态：已接受。
 
-## D002: Do Not Start Concrete Design Yet
+## D002：原始文件归档保存
 
-Decision: Do not begin hardware design, interface allocation, assembly programming, or Proteus simulation during the initial repository setup.
+决定：原始 `.doc` 文件和导出的 `.txt` 文件放入 `original/`。
 
-Reason: The user explicitly requested project-level thinking and handoff preparation first.
+原因：保留原始依据，后续写报告和核对要求时可以追溯。
 
-Status: Accepted.
+状态：已接受。
 
-## D003: Preserve Original Assignment Files
+## D003：Markdown 作为项目知识库
 
-Decision: Store the original `.doc` files and text extracts in `original/`.
+决定：需求、状态、待办、硬件方案、软件方案、交接说明都用 Markdown 维护。
 
-Reason: Future agents need access to the original source material and a readable extracted version.
+原因：便于 GitHub 查看、版本对比和 agent 阅读。
 
-Status: Accepted.
+状态：已接受。
 
-## D004: Use Markdown As The Working Knowledge Base
+## D004：Markdown 默认使用中文
 
-Decision: Use Markdown files for requirements, project status, decisions, TODOs, and handoff notes.
+决定：后续项目文档默认使用中文；芯片型号、寄存器、端口、指令等技术名词保留英文/数字写法。
 
-Reason: Markdown is easy for GitHub, humans, and agents to read and diff.
+原因：这是中文课程设计，用户阅读中文更高效。
 
-Status: Accepted.
+状态：已接受。
 
-## D005: Aim For Bonus-Friendly Implementation
+## D005：尽量采用加分友好路线
 
-Decision: Prefer a design route that can pursue extra credit where practical, especially timer-based PWM and interrupt-related control/output.
+决定：设计时尽量覆盖 `8253` 定时、PWM、可选中断控制等加分点。
 
-Reason: The user wants to gain as many points as possible while keeping the project feasible for course design completion.
+原因：用户希望尽量加分，但仍要保证方案能实际完成。
 
-Status: Accepted.
+状态：已接受。
 
-## D006: Proteus Simulation Must Be Runnable By The User
+## D006：Proteus 仿真由用户亲自完成
 
-Decision: The project should guide the user to build and run the Proteus simulation themselves. The assistant does not need to provide the final Proteus project file, but must give clear, actionable connection and debugging steps.
+决定：助手不直接交付最终 Proteus 文件，而是给用户清晰的连线步骤、测试顺序和排错方法。
 
-Reason: The user must personally complete the Proteus circuit connection and simulation, and wants guided instruction rather than only a finished simulation file.
+原因：用户需要自己完成 Proteus 连接和仿真。
 
-Status: Accepted.
+状态：已接受。
 
-## D007: Final Deliverable Includes A Complete Formatted Report
+## D007：最终交付完整格式报告
 
-Decision: The final project should include a complete, format-compliant course design report.
+决定：最终要形成完整、格式工整的课程设计报告。
 
-Reason: The user must submit a full, well-formatted experiment/course design report.
+原因：课程要求明确提交报告，且报告占 40 分。
 
-Status: Accepted.
+状态：已接受。
 
-## D008: Cover Personal Information Will Be Added By The User
+## D008：封面个人信息由用户最后补充
 
-Decision: The assistant should leave cover-page personal fields ready to fill, but the user will add their own personal information after the report is completed.
+决定：报告封面保留姓名、学号、班级等填写位置，最终由用户自行补充。
 
-Reason: The user confirmed the information is determined but prefers to add it themselves.
+原因：用户已确认个人信息确定，但希望最后自己填写。
 
-Status: Accepted.
+状态：已接受。
 
-## D009: Use A Staged Bonus-Friendly Design Route
+## D009：采用分阶段调试路线
 
-Decision: Use `8253` as the timing source and prefer timer-interrupt-based software PWM for fan control, while keeping a polling-based fallback path for Proteus debugging.
+决定：先跑通基础 I/O，再逐步加入数码管、ADC、温度判断、风扇 PWM、8253 和中断。
 
-Reason: This route supports the timer and interrupt bonus items, but still gives the user a practical way to first verify basic functions in Proteus.
+原因：Proteus 中一次性搭完整系统很难排错，分阶段更稳。
 
-Status: Accepted.
+状态：已接受。
 
-## D010: Use A Single 8255 With Fixed ADC Channel For The Base Design
+## D010：基础方案使用单片 `8255`
 
-Decision: Use one `8255` in mode 0. Port A reads ADC data, Port B outputs seven-segment segment codes, and Port C controls ADC start/output enable, digit selection, status LEDs, and fan PWM. The ADC channel is fixed to `IN0` by tying address lines to `000`.
+决定：基础设计使用一片 `8255`。Port A 读 ADC 数据，Port B 输出数码管段码，Port C 控制 ADC、位选、LED 和风扇 PWM。
 
-Reason: The project only needs one analog temperature input. Fixing the ADC channel keeps the circuit compact and leaves enough `8255` bits for display, LEDs, and fan control. If the instructor strictly requires CPU-controlled ADC channel selection, an enhanced version can add an external latch, decoder, or second `8255`.
+原因：本项目只有一路模拟温度输入，固定 ADC 通道可以节省控制位，使单片 `8255` 足够完成基本功能。
 
-Status: Accepted.
+状态：已接受。
 
-## D011: Prefer NMI For The Optional Timer Interrupt Path
+## D011：ADC 默认固定使用 `IN0`
 
-Decision: For the bonus interrupt route, prefer connecting an `8253` periodic output to the 8086 `NMI` input instead of adding `8259A` immediately.
+决定：`ADC0809/ADC0808` 默认只使用 `IN0`，地址选择线接 `000`。
 
-Reason: `NMI` uses interrupt type 2 and avoids the extra complexity of interrupt-vector hardware. This is more practical for a course-level Proteus simulation. If the instructor requires a standard interrupt controller, `8259A` can be added as an enhanced design.
+原因：只需要一路滑动变阻器模拟温度输入。若老师强制要求 CPU 控制通道选择，再考虑外加锁存器或第二片 `8255`。
 
-Status: Accepted.
+状态：已接受。
+
+## D012：中断加分优先考虑 `NMI`
+
+决定：若实现中断加分，优先考虑 `8253` 输出接 `8086 NMI`，暂不优先加入 `8259A`。
+
+原因：`NMI` 使用 2 型中断，不需要额外中断控制器，适合课程级 Proteus 仿真。若老师要求标准中断控制器，再扩展 `8259A`。
+
+状态：已接受。
+
