@@ -23,11 +23,11 @@
 
 ## Stage 2: Overall Design Outline
 
-- [ ] Draft system-level design idea.
+- [x] Draft system-level design idea.
 - [ ] Draft system block diagram.
-- [ ] Define input, processing, display, status indication, and fan control modules.
+- [x] Define input, processing, display, status indication, and fan control modules.
 - [x] Decide whether to use timer/PWM bonus implementation.
-- [ ] Decide the exact interrupt strategy for bonus implementation.
+- [x] Decide the exact interrupt strategy for bonus implementation.
 
 ## Stage 3: Hardware Design
 

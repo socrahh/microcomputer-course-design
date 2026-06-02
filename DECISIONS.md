@@ -65,3 +65,11 @@ Decision: The assistant should leave cover-page personal fields ready to fill, b
 Reason: The user confirmed the information is determined but prefers to add it themselves.
 
 Status: Accepted.
+
+## D009: Use A Staged Bonus-Friendly Design Route
+
+Decision: Use `8253` as the timing source and prefer timer-interrupt-based software PWM for fan control, while keeping a polling-based fallback path for Proteus debugging.
+
+Reason: This route supports the timer and interrupt bonus items, but still gives the user a practical way to first verify basic functions in Proteus.
+
+Status: Accepted.

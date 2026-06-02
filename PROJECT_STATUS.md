@@ -1,10 +1,10 @@
 # Project Status
 
-Last updated: 2026-05-30
+Last updated: 2026-06-02
 
 ## Status
 
-Project infrastructure has been created, and the first workflow decisions have been confirmed.
+Project infrastructure has been created, workflow decisions have been confirmed, and the high-level design outline has been drafted.
 
 The original course plan and report template have been read and archived. Requirements have been extracted into Markdown. The project is ready for iterative work in GitHub and for handoff to another agent.
 
@@ -28,10 +28,12 @@ Confirmed direction:
 - Confirmed the project should aim for bonus items where practical.
 - Confirmed Proteus should be runnable and user-operated.
 - Confirmed the final report should be complete and format-compliant.
+- Drafted `docs/design-outline.md` as the overall system design route.
+- Chose a staged bonus-friendly route: `8253` timing plus timer-interrupt-compatible software PWM, with polling fallback for Proteus debugging.
 
 ## Not Started
 
-- Hardware block diagram
+- Hardware block diagram drawing
 - Address decoding plan
 - 8255 port allocation
 - 8253 timer/PWM plan
@@ -49,9 +51,10 @@ Earlier, the user requested that no concrete design begin during repository setu
 
 ## Recommended Next Step
 
-Create `docs/design-outline.md` as a high-level overall scheme that supports:
+Create `docs/hardware-notes.md` with a preliminary hardware plan:
 
-1. Timer-based PWM for fan control.
-2. Possible interrupt usage for bonus credit.
-3. A Proteus construction path the user can follow manually.
-4. A complete final report structure.
+1. I/O address allocation.
+2. `8255` port allocation.
+3. `8253` channel allocation.
+4. ADC control and data path.
+5. Proteus wiring order for the user.
