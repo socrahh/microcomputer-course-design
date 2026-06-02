@@ -24,33 +24,38 @@
 ## Stage 2: Overall Design Outline
 
 - [x] Draft system-level design idea.
-- [ ] Draft system block diagram.
+- [x] Draft system block diagram.
 - [x] Define input, processing, display, status indication, and fan control modules.
 - [x] Decide whether to use timer/PWM bonus implementation.
 - [x] Decide the exact interrupt strategy for bonus implementation.
 
 ## Stage 3: Hardware Design
 
-- [ ] Define 8086 minimum system assumptions.
-- [ ] Define memory and address decoding plan.
-- [ ] Define 8255 port allocation.
-- [ ] Define ADC0809/ADC0808 connection plan.
-- [ ] Define 8253 timer/PWM connection plan.
-- [ ] Define seven-segment display drive plan.
-- [ ] Define LED and fan drive output plan.
-- [ ] Prepare component list.
+- [x] Define 8086 minimum system assumptions.
+- [x] Define preliminary memory and address decoding plan.
+- [x] Define 8255 port allocation.
+- [x] Define ADC0809/ADC0808 connection plan.
+- [x] Define 8253 timer/PWM connection plan.
+- [x] Define seven-segment display drive plan.
+- [x] Define LED and fan drive output plan.
+- [x] Prepare component list.
+- [ ] Confirm final Proteus component polarities and available models.
+- [x] Prepare Proteus construction checklist.
 
 ## Stage 4: Software Design
 
-- [ ] Define program module structure.
-- [ ] Write initialization routines.
-- [ ] Write ADC sampling routine.
-- [ ] Write digital filtering routine.
-- [ ] Write temperature conversion routine.
-- [ ] Write display routine.
-- [ ] Write LED status routine.
-- [ ] Write fan PWM routine.
+- [x] Define program module structure.
+- [x] Plan initialization routines.
+- [x] Plan ADC sampling routine.
+- [x] Plan digital filtering routine.
+- [x] Plan temperature conversion routine.
+- [x] Plan display routine.
+- [x] Plan LED status routine.
+- [x] Plan fan PWM routine.
 - [ ] Add comments and operation notes.
+- [ ] Write runnable assembly source.
+- [ ] Confirm final assembler/toolchain.
+- [ ] Confirm final interrupt method in Proteus.
 
 ## Stage 5: Report
 

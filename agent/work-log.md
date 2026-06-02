@@ -16,3 +16,7 @@
 - Chose a staged bonus-friendly design route using `8253` timing and timer-interrupt-compatible software PWM.
 - Preserved a polling fallback path for Proteus debugging.
 - Updated project status and TODO items for the next hardware-planning stage.
+- Drafted `docs/hardware-notes.md` with preliminary hardware allocation and Proteus construction milestones.
+- Drafted `docs/software-notes.md` with preliminary program architecture and algorithm plans.
+- Added preliminary component list and Proteus build checklist.
+- Added Mermaid source for system block diagrams.

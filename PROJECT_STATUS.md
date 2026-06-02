@@ -4,7 +4,7 @@ Last updated: 2026-06-02
 
 ## Status
 
-Project infrastructure has been created, workflow decisions have been confirmed, and the high-level design outline has been drafted.
+Project infrastructure has been created, workflow decisions have been confirmed, the high-level design outline has been drafted, and preliminary hardware/software plans have been written.
 
 The original course plan and report template have been read and archived. Requirements have been extracted into Markdown. The project is ready for iterative work in GitHub and for handoff to another agent.
 
@@ -30,17 +30,18 @@ Confirmed direction:
 - Confirmed the final report should be complete and format-compliant.
 - Drafted `docs/design-outline.md` as the overall system design route.
 - Chose a staged bonus-friendly route: `8253` timing plus timer-interrupt-compatible software PWM, with polling fallback for Proteus debugging.
+- Drafted `docs/hardware-notes.md` with preliminary I/O addresses, `8255` port allocation, ADC plan, `8253` channel plan, display plan, LED/fan plan, and Proteus construction milestones.
+- Drafted `docs/software-notes.md` with the program structure, I/O constants, control-word plan, ADC sampling method, filtering, temperature conversion, display refresh, threshold logic, PWM, and timer interrupt strategy.
+- Added `docs/component-list.md` as a preliminary component list.
+- Added `docs/proteus-checklist.md` as the user-facing staged Proteus build checklist.
+- Added `docs/system-block-diagram.md` with Mermaid source for report-ready system block diagrams.
 
 ## Not Started
 
-- Hardware block diagram drawing
-- Address decoding plan
-- 8255 port allocation
-- 8253 timer/PWM plan
-- ADC0809/ADC0808 interface plan
-- Seven-segment display plan
-- LED and fan drive circuit plan
-- Assembly program
+- Final image rendering of hardware block diagrams for report
+- Final Proteus component model confirmation
+- Final schematic drawing
+- Runnable assembly program
 - Program flowchart
 - Proteus simulation
 - Report drafting
@@ -51,10 +52,8 @@ Earlier, the user requested that no concrete design begin during repository setu
 
 ## Recommended Next Step
 
-Create `docs/hardware-notes.md` with a preliminary hardware plan:
+Prepare the first runnable assembly skeleton and Proteus debugging checklist:
 
-1. I/O address allocation.
-2. `8255` port allocation.
-3. `8253` channel allocation.
-4. ADC control and data path.
-5. Proteus wiring order for the user.
+1. Confirm assembler/toolchain.
+2. Create a simple `8255` output test program.
+3. Then expand it toward display, ADC, threshold, PWM, and timer stages.

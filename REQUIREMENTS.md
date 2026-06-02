@@ -103,10 +103,9 @@ The report should include:
 
 ## Open Questions
 
-- Whether Proteus simulation files are required or only screenshots/description.
-- Whether the assembly program must be executable in a specific environment.
-- Whether the project should target basic completion or pursue bonus items.
+- Proteus simulation must be genuinely runnable by the user, but the assistant does not need to provide the final Proteus file.
+- The project should pursue bonus items where practical.
 - Whether exact I/O addresses are prescribed by the instructor.
-- Whether the seven-segment display should be dynamic or static.
-- Whether the fan output must be a real PWM waveform or can be represented by a simulated signal.
-
+- Whether the seven-segment display should ultimately use common-cathode or common-anode components in Proteus.
+- Whether the instructor accepts fixed ADC channel selection for a single temperature input.
+- Whether the final interrupt implementation should use `NMI` or add `8259A`.
