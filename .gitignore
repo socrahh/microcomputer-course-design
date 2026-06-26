@@ -1,0 +1,45 @@
+﻿# System files
+Thumbs.db
+Desktop.ini
+
+# Office temporary files
+~$*
+
+# Build/render outputs
+*.tmp
+*.bak
+
+# Proteus generated backups/logs
+*.pdsbak
+*.log
+*.workspace
+
+# EMU8086 generated files
+*.list
+*.symbol
+*.debug
+*.~asm
+*_BKP*
+
+# EPROM/boot binary generation
+*.bin
+
+# Local helper repositories
+skills_repo/
+
+# Proteus backups
+circuit/proteus/Project Backups/
+
+# Claude local settings
+.claude/
+
+# Generated binaries
+*.exe
+*.com
+
+# Binary documents (track source .md/.txt only)
+original/*.doc
+report/*.docx
+
+# Temporary extraction notes
+docx_reading_summary.md
